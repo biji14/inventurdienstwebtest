@@ -7,408 +7,276 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy:       #0D1B2E;
-      --navy-90:    rgba(13,27,46,.92);
-      --blue:       #1E4FA8;
-      --blue-light: #EEF4FF;
-      --gold:       #E09A10;
-      --gold-pale:  #FFF8EC;
-      --gold-btn:   #F5A624;
-      --white:      #FFFFFF;
-      --surface:    #F7F9FC;
-      --surface-2:  #EDF1F8;
-      --border:     #DDE4EF;
-      --text-dark:  #0D1B2E;
-      --text-mid:   #4A5568;
-      --text-light: #8B9BB4;
-      --shadow-sm:  0 1px 4px rgba(13,27,46,.08);
-      --shadow-md:  0 4px 18px rgba(13,27,46,.1), 0 1px 4px rgba(13,27,46,.06);
-      --shadow-lg:  0 12px 40px rgba(13,27,46,.13), 0 4px 12px rgba(13,27,46,.07);
+      --indigo:      #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --orange:      #F97316;
+      --orange-pale: #FFF7ED;
+      --cyan:        #06B6D4;
+      --cyan-pale:   #ECFEFF;
+      --dark:        #0F172A;
+      --dark-mid:    #1E293B;
+      --surface:     #F8FAFC;
+      --surface-2:   #F1F5F9;
+      --border:      #E2E8F0;
+      --text:        #0F172A;
+      --text-mid:    #475569;
+      --text-light:  #94A3B8;
+      --white:       #FFFFFF;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; line-height: 1.65; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; line-height: 1.65; }
     h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; }
-    img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; text-decoration: none; }
-
-    /* ── SECTION BASE ── */
-    .section { padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem,5vw,2.5rem); }
+    .section { padding: clamp(4rem,8vw,6.5rem) clamp(1.25rem,5vw,2.5rem); }
     .container { max-width: 1200px; margin: 0 auto; }
-    .section-label {
-      font-size: .6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--blue); margin-bottom: .75rem;
-    }
-    .section-title {
-      font-size: clamp(1.75rem,3vw,2.625rem); font-weight: 800;
-      letter-spacing: -.025em; line-height: 1.18; color: var(--text-dark);
-      margin-bottom: 1rem;
-    }
-    .section-sub {
-      font-size: 1.0625rem; color: var(--text-mid); max-width: 640px; line-height: 1.7;
-    }
+    .section-label { font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo); margin-bottom: .75rem; }
+    .section-title { font-size: clamp(1.875rem,3vw,2.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--text); margin-bottom: 1rem; }
+    .section-sub { font-size: 1.0625rem; color: var(--text-mid); max-width: 600px; line-height: 1.75; }
 
     /* ── NAV ── */
     nav {
       position: sticky; top: 0; z-index: 200;
-      background: rgba(13,27,46,.97);
-      backdrop-filter: blur(20px) saturate(1.4);
-      border-bottom: 1px solid rgba(255,255,255,.07);
-      box-shadow: 0 2px 20px rgba(0,0,0,.22);
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(20px) saturate(1.8);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(15,23,42,.06);
     }
-    .nav-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; align-items: center; height: 70px;
-      padding: 0 clamp(1.25rem,4vw,2.5rem); gap: 2rem;
-    }
-    .nav-logo img { height: 40px; width: auto; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; height: 68px; padding: 0 clamp(1.25rem,4vw,2.5rem); gap: 2rem; }
+    .nav-wordmark { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.0625rem; letter-spacing: -.02em; color: var(--dark); display: flex; align-items: center; gap: .5rem; }
+    .nav-wordmark-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: var(--indigo); color: #fff; font-size: .8125rem; font-weight: 800; }
     .nav-links { display: flex; gap: 1.75rem; margin-left: auto; list-style: none; }
-    .nav-links a {
-      font-family: 'Montserrat', sans-serif;
-      font-size: .8125rem; font-weight: 600; color: rgba(255,255,255,.68);
-      letter-spacing: .01em; padding: .25rem 0; position: relative;
-      transition: color .2s;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
-      height: 2px; background: var(--gold-btn); border-radius: 2px;
-      transform: scaleX(0); transform-origin: left;
-      transition: transform .25s ease;
-    }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a { font-family: 'Montserrat', sans-serif; font-size: .8125rem; font-weight: 600; color: var(--text-mid); letter-spacing: .01em; padding: .25rem 0; position: relative; transition: color .2s; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px; background:var(--indigo); border-radius:2px; transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+    .nav-links a:hover { color: var(--indigo); }
     .nav-links a:hover::after { transform: scaleX(1); }
-    .nav-cta {
-      display: inline-flex; align-items: center;
-      background: var(--gold-btn); color: var(--navy) !important;
-      font-family: 'Montserrat', sans-serif; font-size: .8125rem; font-weight: 700;
-      padding: .5rem 1.125rem; border-radius: 6px; letter-spacing: .01em;
-      transition: background .2s, transform .15s;
-    }
-    .nav-cta:hover { background: #ffba3d; transform: translateY(-1px); }
-    .nav-cta::after { display: none !important; }
-
-    /* lang switcher */
-    .lang-switcher {
-      display: flex; align-items: center;
-      border: 1.5px solid rgba(255,255,255,.18); border-radius: 7px; overflow: hidden;
-      font-family: 'Montserrat', sans-serif;
-    }
-    .lang-btn {
-      background: none; border: none; cursor: pointer;
-      font-size: .75rem; font-weight: 600; color: rgba(255,255,255,.55);
-      padding: .3rem .6rem; transition: background .18s, color .18s;
-    }
-    .lang-btn.active { background: rgba(255,255,255,.13); color: #fff; }
-    .lang-btn:hover:not(.active) { background: rgba(255,255,255,.07); color: rgba(255,255,255,.8); }
+    .nav-cta { display:inline-flex; align-items:center; background:var(--indigo); color:#fff !important; font-family:'Montserrat',sans-serif; font-size:.8125rem; font-weight:700; padding:.5rem 1.125rem; border-radius:7px; letter-spacing:.01em; transition:background .2s, transform .15s; }
+    .nav-cta:hover { background:var(--indigo-dark); transform:translateY(-1px); }
+    .nav-cta::after { display:none !important; }
+    .lang-switcher { display:flex; border:1.5px solid var(--border); border-radius:7px; overflow:hidden; font-family:'Montserrat',sans-serif; }
+    .lang-btn { background:none; border:none; cursor:pointer; font-size:.75rem; font-weight:600; color:var(--text-light); padding:.3rem .6rem; transition:background .18s, color .18s; }
+    .lang-btn.active { background:var(--indigo-soft); color:var(--indigo); }
+    .lang-btn:hover:not(.active) { color:var(--text-mid); }
 
     /* ── HERO ── */
     #hero {
-      background: linear-gradient(150deg, #0D1B2E 0%, #142D52 50%, #0D2444 100%);
-      color: #fff; padding: clamp(4rem,9vw,7rem) clamp(1.25rem,5vw,2.5rem);
+      min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, #EEF2FF 0%, #DBEAFE 40%, #E0F2FE 70%, #F0FDFA 100%);
       position: relative; overflow: hidden;
+      padding: 7rem clamp(1.25rem,5vw,2.5rem) 5rem;
     }
-    #hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(36,89,194,.35) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; position: relative; z-index:1; }
-    .hero-eyebrow {
-      font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--gold-btn); margin-bottom: 1.25rem; display: flex; align-items: center; gap: .5rem;
-    }
-    .hero-eyebrow::before { content:''; display:inline-block; width:24px; height:2px; background:var(--gold-btn); border-radius:2px; }
-    .hero-title {
-      font-size: clamp(2.5rem,4.5vw,4rem); font-weight: 900;
-      letter-spacing: -.035em; line-height: 1.08; margin-bottom: 1.5rem;
-    }
-    .hero-title span { color: var(--gold-btn); }
-    .hero-desc {
-      font-size: 1.0625rem; color: rgba(255,255,255,.75); line-height: 1.7;
-      max-width: 480px; margin-bottom: 2rem;
-    }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--gold-btn); color: var(--navy);
-      font-family: 'Montserrat', sans-serif; font-size: .9375rem; font-weight: 700;
-      padding: .875rem 2rem; border-radius: 8px; letter-spacing: .01em;
-      box-shadow: 0 4px 20px rgba(245,166,36,.35);
-      transition: background .2s, transform .15s, box-shadow .2s;
-    }
-    .btn-primary:hover { background: #ffba3d; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,166,36,.45); }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: .5rem;
-      border: 2px solid rgba(255,255,255,.3); color: rgba(255,255,255,.9);
-      font-family: 'Montserrat', sans-serif; font-size: .9375rem; font-weight: 600;
-      padding: .875rem 2rem; border-radius: 8px; letter-spacing: .01em;
-      transition: border-color .2s, background .2s;
-    }
-    .btn-secondary:hover { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.08); }
-    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    /* background mesh circles */
+    .hero-blob { position:absolute; border-radius:50%; pointer-events:none; }
+    .blob-1 { width:700px; height:700px; top:-200px; right:-150px; background:radial-gradient(circle, rgba(79,70,229,.12) 0%, transparent 70%); animation:blobDrift 14s ease-in-out infinite; }
+    .blob-2 { width:500px; height:500px; bottom:-150px; left:-100px; background:radial-gradient(circle, rgba(6,182,212,.1) 0%, transparent 70%); animation:blobDrift 18s ease-in-out infinite reverse; }
+    .blob-3 { width:350px; height:350px; top:40%; left:40%; background:radial-gradient(circle, rgba(249,115,22,.08) 0%, transparent 70%); animation:blobDrift 10s ease-in-out infinite; animation-delay:-5s; }
+    @keyframes blobDrift { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(25px,-35px) scale(1.06)} 66%{transform:translate(-20px,18px) scale(.96)} }
 
-    /* hero card */
-    .hero-card {
-      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
-      border-radius: 20px; padding: 2.25rem; backdrop-filter: blur(10px);
-      display: flex; flex-direction: column; gap: 1.5rem;
-    }
-    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .pillar {
-      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-      border-radius: 12px; padding: 1.125rem 1rem;
-    }
-    .pillar-icon { font-size: 1.5rem; margin-bottom: .5rem; }
-    .pillar-name {
-      font-family: 'Montserrat', sans-serif; font-size: .9375rem; font-weight: 700;
-      color: var(--gold-btn); margin-bottom: .25rem;
-    }
-    .pillar-desc { font-size: .8125rem; color: rgba(255,255,255,.65); line-height: 1.5; }
-    .hero-stat-row { display: flex; gap: 1.5rem; border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.5rem; }
-    .hero-stat { flex: 1; text-align: center; }
-    .hero-stat-num { font-family: 'Montserrat', sans-serif; font-size: 1.625rem; font-weight: 800; color: var(--gold-btn); }
-    .hero-stat-label { font-size: .75rem; color: rgba(255,255,255,.6); margin-top: .15rem; line-height: 1.3; }
+    .hero-inner { max-width:1200px; margin:0 auto; position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; width:100%; }
+
+    .hero-eyebrow { display:flex; align-items:center; gap:.625rem; font-size:.6875rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--indigo); margin-bottom:1.5rem; opacity:0; animation:slideUp .6s .2s ease forwards; }
+    .hero-eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--orange); }
+    .hero-eyebrow-line { width:24px; height:2px; background:var(--indigo); border-radius:2px; }
+
+    .hero-title { font-size:clamp(3rem,5.5vw,5.25rem); font-weight:900; letter-spacing:-.045em; line-height:.96; margin-bottom:2rem; }
+    .hw { display:inline-block; opacity:0; transform:translateY(28px); animation:slideUp .55s ease forwards; }
+    .hw-1 { animation-delay:.4s; color:var(--dark); }
+    .hw-2 { animation-delay:.55s; color:var(--indigo); }
+    .hw-3 { animation-delay:.7s; color:var(--dark); }
+    .hw-4 { animation-delay:.85s; color:var(--orange); }
+
+    @keyframes slideUp { to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn  { to { opacity:1; } }
+
+    .hero-desc { font-size:1.0625rem; color:var(--text-mid); line-height:1.8; max-width:480px; margin-bottom:2.5rem; opacity:0; animation:slideUp .6s 1s ease forwards; }
+    .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; opacity:0; animation:slideUp .6s 1.1s ease forwards; }
+
+    .btn-primary { display:inline-flex; align-items:center; gap:.5rem; background:var(--indigo); color:#fff; font-family:'Montserrat',sans-serif; font-size:.9375rem; font-weight:700; padding:.9375rem 2rem; border-radius:10px; letter-spacing:.01em; box-shadow:0 4px 20px rgba(79,70,229,.3); transition:background .2s, transform .15s, box-shadow .2s; }
+    .btn-primary:hover { background:var(--indigo-dark); transform:translateY(-2px); box-shadow:0 8px 32px rgba(79,70,229,.4); }
+    .btn-outline { display:inline-flex; align-items:center; gap:.5rem; border:2px solid rgba(79,70,229,.3); color:var(--indigo); font-family:'Montserrat',sans-serif; font-size:.9375rem; font-weight:600; padding:.9375rem 2rem; border-radius:10px; background:rgba(79,70,229,.04); transition:border-color .2s, background .2s; }
+    .btn-outline:hover { border-color:var(--indigo); background:var(--indigo-soft); }
+
+    /* hero right panel */
+    .hero-panel { background:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.9); border-radius:24px; padding:2rem; box-shadow:0 20px 60px rgba(79,70,229,.12), 0 4px 16px rgba(79,70,229,.06); backdrop-filter:blur(12px); opacity:0; animation:slideUp .8s 1.2s ease forwards; }
+    .panel-label { font-family:'Montserrat',sans-serif; font-size:.6875rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text-light); margin-bottom:1.25rem; }
+    .pillars-2x2 { display:grid; grid-template-columns:1fr 1fr; gap:.875rem; }
+    .pt { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.25rem 1rem; transition:border-color .25s, background .25s, transform .2s; }
+    .pt:hover { border-color:var(--indigo); background:var(--indigo-soft); transform:translateY(-3px); }
+    .pt-icon { font-size:1.375rem; margin-bottom:.625rem; }
+    .pt-name { font-family:'Montserrat',sans-serif; font-size:.9375rem; font-weight:700; color:var(--indigo); margin-bottom:.2rem; }
+    .pt-desc { font-size:.8125rem; color:var(--text-mid); line-height:1.5; }
+    .panel-stats { display:flex; margin-top:1.5rem; border-top:1px solid var(--border); padding-top:1.5rem; }
+    .ps { flex:1; text-align:center; }
+    .ps+.ps { border-left:1px solid var(--border); }
+    .ps-num { font-family:'Montserrat',sans-serif; font-size:1.625rem; font-weight:900; color:var(--dark); letter-spacing:-.03em; }
+    .ps-lbl { font-size:.75rem; color:var(--text-light); margin-top:.2rem; }
+
+    /* scroll indicator */
+    .scroll-cue { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5rem; opacity:0; animation:fadeIn .8s 1.9s ease forwards; z-index:1; }
+    .scroll-cue span { font-size:.6875rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--text-light); }
+    .scroll-mouse { width:22px; height:34px; border:2px solid var(--text-light); border-radius:12px; display:flex; justify-content:center; padding-top:5px; }
+    .scroll-wheel { width:3px; height:6px; background:var(--indigo); border-radius:3px; animation:wheel 1.8s ease-in-out infinite; }
+    @keyframes wheel { 0%,100%{transform:translateY(0);opacity:1} 60%{transform:translateY(8px);opacity:0} }
 
     /* ── ABOUT ── */
-    #about { background: var(--white); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-    .about-text p { color: var(--text-mid); line-height: 1.75; margin-bottom: 1rem; }
-    .about-text p:last-child { margin-bottom: 0; }
-    .about-highlights { display: flex; flex-direction: column; gap: .875rem; }
-    .highlight-row {
-      display: flex; align-items: flex-start; gap: .875rem;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.125rem 1.25rem;
-    }
-    .highlight-icon {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: var(--blue-light); display: flex; align-items: center; justify-content: center;
-      font-size: 1.125rem; flex-shrink: 0;
-    }
-    .highlight-content h4 { font-size: .9375rem; font-weight: 700; margin-bottom: .15rem; }
-    .highlight-content p { font-size: .875rem; color: var(--text-mid); line-height: 1.5; }
+    #about { background:var(--white); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .about-text p { color:var(--text-mid); line-height:1.8; margin-bottom:1rem; }
+    .about-text p:last-child { margin-bottom:0; }
+    .quote-block { border-left:3px solid var(--orange); padding:1rem 1.25rem; background:var(--orange-pale); border-radius:0 12px 12px 0; margin-top:1.5rem; }
+    .quote-block p { font-weight:600; color:var(--text); font-style:italic; margin:0; }
+    .quote-block cite { font-size:.875rem; color:var(--text-mid); margin-top:.375rem; display:block; font-style:normal; }
+    .adv-list { display:flex; flex-direction:column; gap:.875rem; }
+    .adv-item { display:flex; gap:1rem; align-items:flex-start; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.25rem; transition:border-color .25s, box-shadow .25s, transform .2s; }
+    .adv-item:hover { border-color:var(--indigo); box-shadow:0 4px 20px rgba(79,70,229,.08); transform:translateY(-2px); }
+    .adv-icon { width:42px; height:42px; border-radius:11px; background:var(--indigo-soft); display:flex; align-items:center; justify-content:center; font-size:1.125rem; flex-shrink:0; }
+    .adv-content h4 { font-size:.9375rem; font-weight:700; margin-bottom:.2rem; }
+    .adv-content p { font-size:.875rem; color:var(--text-mid); line-height:1.5; margin:0; }
 
-    /* ── PILLARS (value props) ── */
-    #pillars { background: var(--navy); }
-    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
-    .pillar-card {
-      background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1);
-      border-radius: 16px; padding: 2rem 1.5rem;
-      transition: transform .25s ease, border-color .25s;
-    }
-    .pillar-card:hover { transform: translateY(-4px); border-color: rgba(245,166,36,.4); }
-    .pillar-card-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: rgba(245,166,36,.15); display: flex; align-items: center;
-      justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem;
-    }
-    .pillar-card h3 { font-size: 1.25rem; font-weight: 800; color: var(--gold-btn); margin-bottom: .625rem; }
-    .pillar-card p { font-size: .9rem; color: rgba(255,255,255,.68); line-height: 1.65; }
-    .pillars-title { color: #fff; }
-    .pillars-sub { color: rgba(255,255,255,.65); max-width: 560px; }
+    /* ── PILLARS ── */
+    #pillars { background:var(--indigo); }
+    #pillars .section-label { color:rgba(255,255,255,.5); }
+    #pillars .section-title { color:#fff; }
+    #pillars .section-sub { color:rgba(255,255,255,.6); }
+    .pillars-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; margin-top:3rem; }
+    .pillar-card { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:2rem 1.5rem; transition:transform .3s, border-color .3s, background .3s; position:relative; overflow:hidden; }
+    .pillar-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(255,255,255,.08) 0%, transparent 60%); opacity:0; transition:opacity .3s; }
+    .pillar-card:hover { transform:translateY(-6px); border-color:rgba(255,255,255,.3); }
+    .pillar-card:hover::before { opacity:1; }
+    .pillar-card-icon { width:52px; height:52px; border-radius:14px; background:rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1.25rem; }
+    .pillar-card h3 { font-size:1.25rem; font-weight:800; color:#fff; margin-bottom:.625rem; }
+    .pillar-card p { font-size:.9rem; color:rgba(255,255,255,.65); line-height:1.7; }
 
     /* ── SERVICES ── */
-    #services { background: var(--surface); }
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
-    .service-card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.75rem 1.5rem;
-      transition: box-shadow .25s, transform .25s, border-color .25s;
-    }
-    .service-card:hover {
-      box-shadow: var(--shadow-md); transform: translateY(-3px);
-      border-color: rgba(30,79,168,.25);
-    }
-    .service-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 32px; height: 32px; border-radius: 8px;
-      background: var(--blue-light); color: var(--blue);
-      font-family: 'Montserrat', sans-serif; font-size: .8125rem; font-weight: 700;
-      margin-bottom: 1rem;
-    }
-    .service-card h3 { font-size: 1.0625rem; font-weight: 700; margin-bottom: .5rem; color: var(--text-dark); }
-    .service-card p { font-size: .875rem; color: var(--text-mid); line-height: 1.6; }
+    #services { background:var(--surface); }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin-top:3rem; }
+    .service-card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:1.75rem 1.5rem; transition:box-shadow .25s, transform .25s, border-color .25s; position:relative; overflow:hidden; cursor:default; }
+    .service-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--indigo), var(--cyan)); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+    .service-card:hover { box-shadow:0 8px 32px rgba(79,70,229,.1); transform:translateY(-4px); border-color:rgba(79,70,229,.2); }
+    .service-card:hover::after { transform:scaleX(1); }
+    .service-num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; background:var(--indigo-soft); color:var(--indigo); font-family:'Montserrat',sans-serif; font-size:.8125rem; font-weight:700; margin-bottom:1rem; }
+    .service-card h3 { font-size:1.0625rem; font-weight:700; margin-bottom:.5rem; color:var(--text); }
+    .service-card p { font-size:.875rem; color:var(--text-mid); line-height:1.65; }
 
     /* ── STATS ── */
     #stats {
-      background: var(--blue); color: #fff;
-      padding: clamp(3rem,6vw,4.5rem) clamp(1.25rem,5vw,2.5rem);
+      background: linear-gradient(135deg, var(--indigo-dark) 0%, var(--indigo) 50%, #6D28D9 100%);
+      position:relative; overflow:hidden;
+      padding:clamp(3.5rem,6vw,5rem) clamp(1.25rem,5vw,2.5rem);
     }
-    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; }
-    .stat-item { text-align: center; }
-    .stat-num {
-      font-family: 'Montserrat', sans-serif; font-size: clamp(2.25rem,4vw,3rem);
-      font-weight: 900; color: var(--gold-btn); letter-spacing: -.03em; line-height: 1;
-    }
-    .stat-label { font-size: .9375rem; color: rgba(255,255,255,.75); margin-top: .5rem; line-height: 1.4; }
+    #stats::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size:32px 32px; }
+    /* floating orb in stats */
+    #stats::after { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(249,115,22,.2) 0%, transparent 60%); top:-200px; right:-200px; animation:blobDrift 12s ease-in-out infinite; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; max-width:1200px; margin:0 auto; position:relative; z-index:1; }
+    .stat-item { text-align:center; }
+    .stat-num-wrap { font-family:'Montserrat',sans-serif; font-size:clamp(2.5rem,4vw,3.5rem); font-weight:900; letter-spacing:-.04em; line-height:1; color:#fff; display:flex; align-items:baseline; justify-content:center; gap:.125rem; }
+    .stat-suffix { font-size:clamp(1.5rem,2.5vw,2.25rem); font-weight:900; color:rgba(255,255,255,.7); }
+    .stat-num { display:inline-block; }
+    .stat-label { font-size:.9375rem; color:rgba(255,255,255,.6); margin-top:.625rem; line-height:1.4; }
+    /* number animation */
+    @keyframes countPop { 0%{transform:scale(.8) translateY(8px);opacity:0} 60%{transform:scale(1.08)} 100%{transform:scale(1) translateY(0);opacity:1} }
+    .stat-num.counted { animation:countPop .5s ease forwards; }
 
     /* ── REFERENCES ── */
-    #references { background: var(--white); }
-    .ref-categories { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
-    .ref-cat {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.5rem;
-    }
-    .ref-cat-title {
-      font-family: 'Montserrat', sans-serif; font-size: .75rem; font-weight: 700;
-      letter-spacing: .1em; text-transform: uppercase; color: var(--blue);
-      margin-bottom: 1rem; padding-bottom: .75rem;
-      border-bottom: 2px solid var(--gold-btn);
-    }
-    .ref-names { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .ref-tag {
-      background: var(--white); border: 1px solid var(--border); border-radius: 6px;
-      font-size: .8125rem; font-weight: 500; color: var(--text-dark);
-      padding: .3rem .75rem;
-    }
+    #references { background:var(--white); }
+    .ref-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+    .ref-cat { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.5rem; }
+    .ref-cat-head { display:flex; align-items:center; gap:.625rem; margin-bottom:1rem; padding-bottom:.875rem; border-bottom:2px solid var(--indigo-soft); }
+    .ref-cat-dot { width:8px; height:8px; border-radius:50%; background:var(--orange); flex-shrink:0; }
+    .ref-cat-head h4 { font-family:'Montserrat',sans-serif; font-size:.8125rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text); }
+    .ref-names { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .ref-tag { background:var(--white); border:1px solid var(--border); border-radius:6px; font-size:.8125rem; font-weight:500; color:var(--text); padding:.3rem .75rem; transition:border-color .2s, color .2s, background .2s; }
+    .ref-tag:hover { border-color:var(--indigo); color:var(--indigo); background:var(--indigo-soft); }
 
     /* ── PROCESS ── */
-    #process { background: var(--surface); }
-    .process-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; position: relative; }
-    .process-steps::before {
-      content: ''; position: absolute; top: 32px; left: calc(12.5% + 16px); right: calc(12.5% + 16px);
-      height: 2px; background: linear-gradient(90deg, var(--gold-btn), var(--blue));
-      z-index: 0;
-    }
-    .step {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.75rem 1.25rem 1.5rem;
-      text-align: center; position: relative; z-index: 1;
-    }
-    .step-num {
-      width: 56px; height: 56px; border-radius: 50%;
-      background: var(--navy); color: #fff;
-      font-family: 'Montserrat', sans-serif; font-size: 1.125rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.25rem; box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--navy);
-    }
-    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
-    .step p { font-size: .875rem; color: var(--text-mid); line-height: 1.6; }
+    #process { background:var(--surface); }
+    .process-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:3rem; position:relative; }
+    .process-steps::before { content:''; position:absolute; top:26px; left:calc(12.5% + 14px); right:calc(12.5% + 14px); height:2px; background:linear-gradient(90deg, var(--indigo), var(--cyan)); z-index:0; border-radius:2px; }
+    .step { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:1.75rem 1.25rem 1.5rem; text-align:center; position:relative; z-index:1; transition:box-shadow .25s, transform .25s; }
+    .step:hover { box-shadow:0 6px 24px rgba(79,70,229,.1); transform:translateY(-4px); }
+    .step-num { width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg, var(--indigo), var(--cyan)); color:#fff; font-family:'Montserrat',sans-serif; font-size:1.125rem; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; box-shadow:0 0 0 5px var(--surface); }
+    .step h3 { font-size:1rem; font-weight:700; margin-bottom:.5rem; }
+    .step p { font-size:.875rem; color:var(--text-mid); line-height:1.6; }
 
     /* ── JOBS ── */
-    #jobs { background: var(--navy); color: #fff; }
-    .jobs-title { color: #fff; }
-    .jobs-sub { color: rgba(255,255,255,.65); }
-    .jobs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
-    .job-card {
-      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
-      border-radius: 16px; padding: 1.75rem 1.5rem;
-      display: flex; align-items: center; gap: 1.25rem;
-      transition: border-color .25s, transform .25s;
-    }
-    .job-card:hover { border-color: rgba(245,166,36,.4); transform: translateY(-3px); }
-    .job-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: rgba(245,166,36,.15); display: flex; align-items: center;
-      justify-content: center; font-size: 1.5rem; flex-shrink: 0;
-    }
-    .job-card h3 { font-size: 1.0625rem; font-weight: 700; color: #fff; margin-bottom: .3rem; }
-    .job-card p { font-size: .875rem; color: rgba(255,255,255,.6); }
-    .jobs-cta { margin-top: 2rem; text-align: center; }
-    .jobs-cta a {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--gold-btn); color: var(--navy);
-      font-family: 'Montserrat', sans-serif; font-size: .9375rem; font-weight: 700;
-      padding: .875rem 2rem; border-radius: 8px;
-      transition: background .2s, transform .15s;
-    }
-    .jobs-cta a:hover { background: #ffba3d; transform: translateY(-2px); }
+    #jobs { background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%); }
+    #jobs .section-label { color:rgba(249,115,22,.9); }
+    #jobs .section-title { color:#fff; }
+    #jobs .section-sub { color:rgba(255,255,255,.55); }
+    .jobs-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:2.5rem; }
+    .job-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:1.75rem 1.5rem; display:flex; align-items:center; gap:1.25rem; transition:border-color .25s, transform .25s, background .25s; }
+    .job-card:hover { border-color:rgba(249,115,22,.4); transform:translateY(-3px); background:rgba(249,115,22,.05); }
+    .job-icon { width:52px; height:52px; border-radius:14px; background:rgba(249,115,22,.15); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+    .job-card h3 { font-size:1.0625rem; font-weight:700; color:#fff; margin-bottom:.3rem; }
+    .job-card p { font-size:.875rem; color:rgba(255,255,255,.5); }
+    .jobs-apply { margin-top:2rem; text-align:center; }
+    .jobs-apply a { display:inline-flex; align-items:center; gap:.5rem; background:var(--orange); color:#fff; font-family:'Montserrat',sans-serif; font-size:.9375rem; font-weight:700; padding:.875rem 2rem; border-radius:10px; box-shadow:0 4px 20px rgba(249,115,22,.35); transition:background .2s, transform .15s, box-shadow .2s; }
+    .jobs-apply a:hover { background:#ea650a; transform:translateY(-2px); box-shadow:0 8px 28px rgba(249,115,22,.45); }
 
     /* ── CONTACT ── */
-    #contact { background: var(--white); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: flex-start; }
-    .contact-info-items { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
-    .contact-item {
-      display: flex; gap: 1rem; align-items: flex-start;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.125rem 1.25rem;
-    }
-    .contact-item-icon {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: var(--blue-light); display: flex; align-items: center;
-      justify-content: center; font-size: 1.125rem; flex-shrink: 0;
-    }
-    .contact-item h4 { font-size: .8125rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
-    .contact-item p, .contact-item a { font-size: .9375rem; color: var(--text-dark); line-height: 1.5; }
-    .contact-item a:hover { color: var(--blue); }
-    /* form */
-    .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; }
-    .form-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .field { display: flex; flex-direction: column; gap: .375rem; margin-bottom: 1rem; }
-    .field label { font-size: .8125rem; font-weight: 600; color: var(--text-mid); }
-    .field input, .field textarea, .field select {
-      background: var(--white); border: 1.5px solid var(--border);
-      border-radius: 8px; padding: .75rem 1rem;
-      font-family: 'Inter', sans-serif; font-size: .9375rem; color: var(--text-dark);
-      transition: border-color .2s, box-shadow .2s;
-      outline: none; width: 100%;
-    }
-    .field input:focus, .field textarea:focus, .field select:focus {
-      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,79,168,.12);
-    }
-    .field textarea { resize: vertical; min-height: 110px; }
-    .form-btn {
-      width: 100%; display: flex; align-items: center; justify-content: center; gap: .5rem;
-      background: var(--navy); color: #fff;
-      font-family: 'Montserrat', sans-serif; font-size: .9375rem; font-weight: 700;
-      padding: .9375rem; border: none; border-radius: 8px; cursor: pointer;
-      letter-spacing: .01em; transition: background .2s, transform .15s;
-    }
-    .form-btn:hover { background: #142D52; transform: translateY(-1px); }
+    #contact { background:var(--white); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:4rem; align-items:flex-start; }
+    .c-list { display:flex; flex-direction:column; gap:1rem; margin-top:1.5rem; }
+    .c-item { display:flex; gap:1rem; align-items:flex-start; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.125rem 1.25rem; transition:border-color .2s; }
+    .c-item:hover { border-color:var(--indigo); }
+    .c-icon { width:40px; height:40px; border-radius:10px; background:var(--indigo-soft); display:flex; align-items:center; justify-content:center; font-size:1.125rem; flex-shrink:0; }
+    .c-item h4 { font-size:.75rem; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.2rem; }
+    .c-item p, .c-item a { font-size:.9375rem; color:var(--text); line-height:1.5; }
+    .c-item a:hover { color:var(--indigo); }
+    .contact-form { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:2.5rem; }
+    .form-title { font-size:1.25rem; font-weight:700; margin-bottom:1.5rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .field { display:flex; flex-direction:column; gap:.375rem; margin-bottom:1rem; }
+    .field label { font-size:.8125rem; font-weight:600; color:var(--text-mid); }
+    .field input, .field textarea, .field select { background:var(--white); border:1.5px solid var(--border); border-radius:9px; padding:.75rem 1rem; font-family:'Inter',sans-serif; font-size:.9375rem; color:var(--text); transition:border-color .2s, box-shadow .2s; outline:none; width:100%; appearance:none; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color:var(--indigo); box-shadow:0 0 0 3px rgba(79,70,229,.12); }
+    .field textarea { resize:vertical; min-height:110px; }
+    .form-btn { width:100%; display:flex; align-items:center; justify-content:center; gap:.5rem; background:var(--indigo); color:#fff; font-family:'Montserrat',sans-serif; font-size:.9375rem; font-weight:700; padding:.9375rem; border:none; border-radius:10px; cursor:pointer; letter-spacing:.01em; transition:background .2s, transform .15s; }
+    .form-btn:hover { background:var(--indigo-dark); transform:translateY(-1px); }
 
     /* ── FOOTER ── */
-    footer {
-      background: var(--navy); color: rgba(255,255,255,.6);
-      padding: clamp(3rem,5vw,4rem) clamp(1.25rem,5vw,2.5rem) 2rem;
-    }
-    .footer-inner { max-width: 1200px; margin: 0 auto; }
-    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
-    .footer-brand img { height: 38px; margin-bottom: 1rem; }
-    .footer-brand p { font-size: .875rem; line-height: 1.7; max-width: 280px; }
-    .footer-col h4 {
-      font-family: 'Montserrat', sans-serif; font-size: .75rem; font-weight: 700;
-      letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.9);
-      margin-bottom: 1rem;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
-    .footer-col ul a { font-size: .875rem; color: rgba(255,255,255,.55); transition: color .2s; }
-    .footer-col ul a:hover { color: var(--gold-btn); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.5rem;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: .8125rem; flex-wrap: wrap; gap: .75rem;
-    }
-    .footer-bottom a { color: rgba(255,255,255,.45); transition: color .2s; }
-    .footer-bottom a:hover { color: var(--gold-btn); }
+    footer { background:#080E1A; color:rgba(255,255,255,.5); padding:clamp(3rem,5vw,4rem) clamp(1.25rem,5vw,2.5rem) 2rem; }
+    .footer-inner { max-width:1200px; margin:0 auto; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+    .footer-mark { font-family:'Montserrat',sans-serif; font-weight:900; font-size:1.0625rem; color:#fff; display:flex; align-items:center; gap:.5rem; margin-bottom:1rem; }
+    .footer-mark-badge { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:6px; background:var(--indigo); font-size:.75rem; font-weight:800; color:#fff; }
+    .footer-brand p { font-size:.875rem; line-height:1.75; max-width:280px; }
+    .footer-col h4 { font-family:'Montserrat',sans-serif; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.85); margin-bottom:1rem; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .footer-col ul a { font-size:.875rem; color:rgba(255,255,255,.45); transition:color .2s; }
+    .footer-col ul a:hover { color:var(--orange); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; font-size:.8125rem; flex-wrap:wrap; gap:.75rem; }
+    .footer-bottom a { color:rgba(255,255,255,.35); transition:color .2s; }
+    .footer-bottom a:hover { color:var(--orange); }
 
     /* ── REVEAL ── */
-    .js-ready .reveal { opacity:0; transform:translateY(18px); transition:opacity .55s ease, transform .55s cubic-bezier(.22,.68,0,1.2); }
+    .js-ready .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s cubic-bezier(.22,.68,0,1.2); }
     .js-ready .reveal.visible { opacity:1; transform:translateY(0); }
 
-    /* ── MOBILE ── */
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-card { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .pillars-grid { grid-template-columns: 1fr 1fr; }
-      .services-grid { grid-template-columns: 1fr 1fr; }
-      .stats-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
-      .ref-categories { grid-template-columns: 1fr 1fr; }
-      .process-steps { grid-template-columns: 1fr 1fr; }
-      .process-steps::before { display: none; }
-      .jobs-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .footer-top { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
+    /* ── RESPONSIVE ── */
+    @media (max-width:960px) {
+      .hero-inner { grid-template-columns:1fr; }
+      .hero-panel { display:none; }
+      .about-grid { grid-template-columns:1fr; gap:2.5rem; }
+      .pillars-grid { grid-template-columns:1fr 1fr; }
+      .services-grid { grid-template-columns:1fr 1fr; }
+      .stats-grid { grid-template-columns:1fr 1fr; gap:2rem; }
+      .ref-grid { grid-template-columns:1fr 1fr; }
+      .process-steps { grid-template-columns:1fr 1fr; }
+      .process-steps::before { display:none; }
+      .jobs-grid { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; gap:2rem; }
+      .footer-top { grid-template-columns:1fr 1fr; }
+      .nav-links { display:none; }
     }
-    @media (max-width: 600px) {
-      .pillars-grid { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .ref-categories { grid-template-columns: 1fr; }
-      .process-steps { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .footer-top { grid-template-columns: 1fr; }
+    @media (max-width:600px) {
+      .pillars-grid { grid-template-columns:1fr; }
+      .services-grid { grid-template-columns:1fr; }
+      .ref-grid { grid-template-columns:1fr; }
+      .process-steps { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .footer-top { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -417,12 +285,12 @@
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="#" class="nav-logo"><img src="logo_reversed.png" alt="Inventurdienstleister Lothar Fuhrmann" /></a>
+    <a href="#" class="nav-wordmark"><span class="nav-wordmark-badge">I</span><span data-i18n="nav.brand">nventurdienstleister</span></a>
     <ul class="nav-links">
-      <li><a href="#about" data-i18n="nav.about">Über uns</a></li>
-      <li><a href="#services" data-i18n="nav.services">Leistungen</a></li>
+      <li><a href="#about"      data-i18n="nav.about">Über uns</a></li>
+      <li><a href="#services"   data-i18n="nav.services">Leistungen</a></li>
       <li><a href="#references" data-i18n="nav.references">Referenzen</a></li>
-      <li><a href="#jobs" data-i18n="nav.jobs">Jobs</a></li>
+      <li><a href="#jobs"       data-i18n="nav.jobs">Jobs</a></li>
       <li><a href="#contact" class="nav-cta" data-i18n="nav.contact">Kontakt</a></li>
     </ul>
     <div class="lang-switcher" style="margin-left:1.5rem;">
@@ -434,54 +302,42 @@
 
 <!-- HERO -->
 <section id="hero">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-blob blob-3"></div>
   <div class="hero-inner">
-    <div class="hero-content">
-      <p class="hero-eyebrow" data-i18n="hero.eyebrow">Ihr professioneller Inventurpartner</p>
-      <h1 class="hero-title" data-i18n-html="hero.title">schnell.<br>gründlich.<br><span>flexibel.</span><br>zuverlässig.</h1>
+    <div>
+      <p class="hero-eyebrow"><span class="hero-eyebrow-dot"></span><span class="hero-eyebrow-line"></span><span data-i18n="hero.eyebrow">Ihr professioneller Inventurpartner</span></p>
+      <h1 class="hero-title">
+        <span class="hw hw-1" data-i18n="w.fast">schnell.</span><br>
+        <span class="hw hw-2" data-i18n="w.thorough">gründlich.</span><br>
+        <span class="hw hw-3" data-i18n="w.flexible">flexibel.</span><br>
+        <span class="hw hw-4" data-i18n="w.reliable">zuverlässig.</span>
+      </h1>
       <p class="hero-desc" data-i18n="hero.desc">Wir führen deutschlandweit Inventuren aller Art, Testkäufe und Marktbeurteilungen für Handel und Industrie durch – damit Inventuren keine Belastung mehr für Sie sind.</p>
-      <div class="hero-btns">
+      <div class="hero-actions">
         <a href="#contact" class="btn-primary" data-i18n="hero.cta1">Jetzt Angebot anfragen</a>
-        <a href="#services" class="btn-secondary" data-i18n="hero.cta2">Unsere Leistungen</a>
+        <a href="#services" class="btn-outline" data-i18n="hero.cta2">Unsere Leistungen</a>
       </div>
     </div>
-    <div class="hero-card">
-      <div class="pillars">
-        <div class="pillar">
-          <div class="pillar-icon">⚡</div>
-          <div class="pillar-name" data-i18n="pillar.fast">Schnell</div>
-          <div class="pillar-desc" data-i18n="pillar.fast.desc">Inventuren sollen für Sie keine Belastung sein.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-icon">🎯</div>
-          <div class="pillar-name" data-i18n="pillar.thorough">Gründlich</div>
-          <div class="pillar-desc" data-i18n="pillar.thorough.desc">Exakt und sauber durchgeführt.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-icon">🔄</div>
-          <div class="pillar-name" data-i18n="pillar.flexible">Flexibel</div>
-          <div class="pillar-desc" data-i18n="pillar.flexible.desc">Zugeschnitten auf Ihre Wünsche.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-icon">✅</div>
-          <div class="pillar-name" data-i18n="pillar.reliable">Zuverlässig</div>
-          <div class="pillar-desc" data-i18n="pillar.reliable.desc">Planbar und reibungslos.</div>
-        </div>
+    <div class="hero-panel">
+      <p class="panel-label" data-i18n="hero.panel.title">Was uns auszeichnet</p>
+      <div class="pillars-2x2">
+        <div class="pt"><div class="pt-icon">⚡</div><div class="pt-name" data-i18n="w.fast.s">Schnell</div><div class="pt-desc" data-i18n="p.fast">Keine Belastung für Ihren Betrieb.</div></div>
+        <div class="pt"><div class="pt-icon">🎯</div><div class="pt-name" data-i18n="w.thorough.s">Gründlich</div><div class="pt-desc" data-i18n="p.thorough">Exakt und sauber durchgeführt.</div></div>
+        <div class="pt"><div class="pt-icon">🔄</div><div class="pt-name" data-i18n="w.flexible.s">Flexibel</div><div class="pt-desc" data-i18n="p.flexible">Zugeschnitten auf Ihre Wünsche.</div></div>
+        <div class="pt"><div class="pt-icon">✅</div><div class="pt-name" data-i18n="w.reliable.s">Zuverlässig</div><div class="pt-desc" data-i18n="p.reliable">Planbar und reibungslos.</div></div>
       </div>
-      <div class="hero-stat-row">
-        <div class="hero-stat">
-          <div class="hero-stat-num">1.200+</div>
-          <div class="hero-stat-label" data-i18n="stat1">Inventuren pro Jahr</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">DE</div>
-          <div class="hero-stat-label" data-i18n="stat2">Deutschlandweit</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">15+</div>
-          <div class="hero-stat-label" data-i18n="stat3">Jahre Erfahrung</div>
-        </div>
+      <div class="panel-stats">
+        <div class="ps"><div class="ps-num">1.200+</div><div class="ps-lbl" data-i18n="stat1">Inventuren / Jahr</div></div>
+        <div class="ps"><div class="ps-num">DE</div><div class="ps-lbl" data-i18n="stat2">Deutschlandweit</div></div>
+        <div class="ps"><div class="ps-num">15+</div><div class="ps-lbl" data-i18n="stat3">Jahre Erfahrung</div></div>
       </div>
     </div>
+  </div>
+  <div class="scroll-cue">
+    <span data-i18n="scroll">Scrollen</span>
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
   </div>
 </section>
 
@@ -493,38 +349,17 @@
         <p class="section-label" data-i18n="about.label">Über uns</p>
         <h2 class="section-title" data-i18n="about.title">Inventuren aller Art – bundesweit und professionell</h2>
         <p data-i18n="about.p1">Wir führen deutschlandweit Inventuren aller Art, Testkäufe und Marktbeurteilungen für Handel und Industrie durch. Mit unseren festen Inventurteams und modernster Technik sind wir Ihr verlässlicher Partner.</p>
-        <p data-i18n="about.p2">Unsere festen Inventurteams bieten Ihnen: geringen Eigenpersonalbedarf, weniger Organisationsaufwand, einen schnelleren Inventurablauf und ein besseres Controlling – was in der Summe zu einer deutlichen Kostenersparnis für Sie führt.</p>
-        <p><strong data-i18n="about.quote">„Meine Inventurteams und ich haben ein Ziel: Inventuren dürfen für Sie keine Belastung mehr sein."</strong><br><span style="color:var(--text-light);font-size:.875rem;">– Lothar Fuhrmann</span></p>
+        <p data-i18n="about.p2">Unsere festen Teams bieten Ihnen geringen Eigenpersonalbedarf, weniger Organisationsaufwand, schnelleren Inventurablauf und besseres Controlling – was letztlich zu einer deutlichen Kostenersparnis führt.</p>
+        <div class="quote-block">
+          <p data-i18n="about.quote">„Meine Inventurteams und ich haben ein Ziel: Inventuren dürfen für Sie keine Belastung mehr sein."</p>
+          <cite>– Lothar Fuhrmann</cite>
+        </div>
       </div>
-      <div class="about-highlights reveal">
-        <div class="highlight-row">
-          <div class="highlight-icon">👥</div>
-          <div class="highlight-content">
-            <h4 data-i18n="adv1.title">Geringer Eigenpersonalbedarf</h4>
-            <p data-i18n="adv1.desc">Unsere erfahrenen Teams übernehmen die gesamte Inventurdurchführung.</p>
-          </div>
-        </div>
-        <div class="highlight-row">
-          <div class="highlight-icon">📋</div>
-          <div class="highlight-content">
-            <h4 data-i18n="adv2.title">Weniger Organisationsaufwand</h4>
-            <p data-i18n="adv2.desc">Wir koordinieren alles – von der Planung bis zum Abschluss.</p>
-          </div>
-        </div>
-        <div class="highlight-row">
-          <div class="highlight-icon">⚡</div>
-          <div class="highlight-content">
-            <h4 data-i18n="adv3.title">Schnellerer Inventurablauf</h4>
-            <p data-i18n="adv3.desc">Modernste Technik und eingespielte Teams garantieren maximale Effizienz.</p>
-          </div>
-        </div>
-        <div class="highlight-row">
-          <div class="highlight-icon">📊</div>
-          <div class="highlight-content">
-            <h4 data-i18n="adv4.title">Besseres Controlling</h4>
-            <p data-i18n="adv4.desc">Präzise Ergebnisse für sichere Geschäftsentscheidungen.</p>
-          </div>
-        </div>
+      <div class="adv-list reveal">
+        <div class="adv-item"><div class="adv-icon">👥</div><div class="adv-content"><h4 data-i18n="adv1.t">Geringer Eigenpersonalbedarf</h4><p data-i18n="adv1.d">Unsere erfahrenen Teams übernehmen die gesamte Inventurdurchführung.</p></div></div>
+        <div class="adv-item"><div class="adv-icon">📋</div><div class="adv-content"><h4 data-i18n="adv2.t">Weniger Organisationsaufwand</h4><p data-i18n="adv2.d">Wir koordinieren alles – von der Planung bis zum Abschluss.</p></div></div>
+        <div class="adv-item"><div class="adv-icon">⚡</div><div class="adv-content"><h4 data-i18n="adv3.t">Schnellerer Inventurablauf</h4><p data-i18n="adv3.d">Modernste Technik und eingespielte Teams garantieren maximale Effizienz.</p></div></div>
+        <div class="adv-item"><div class="adv-icon">📊</div><div class="adv-content"><h4 data-i18n="adv4.t">Besseres Controlling</h4><p data-i18n="adv4.d">Präzise Ergebnisse für sichere Geschäftsentscheidungen.</p></div></div>
       </div>
     </div>
   </div>
@@ -533,30 +368,16 @@
 <!-- PILLARS -->
 <section id="pillars" class="section">
   <div class="container">
-    <p class="section-label" style="color:rgba(255,255,255,.5)" data-i18n="pillars.label">Unsere Versprechen</p>
-    <h2 class="section-title pillars-title" data-i18n="pillars.title">Was uns auszeichnet</h2>
-    <p class="section-sub pillars-sub" data-i18n="pillars.sub">Vier Grundsätze, die uns seit Jahren zum verlässlichen Inventurpartner für Handel und Industrie machen.</p>
+    <div class="reveal">
+      <p class="section-label" data-i18n="pillars.label">Unsere Versprechen</p>
+      <h2 class="section-title" data-i18n="pillars.title">Was uns auszeichnet</h2>
+      <p class="section-sub" data-i18n="pillars.sub">Vier Grundsätze, die uns seit Jahren zum verlässlichen Inventurpartner machen.</p>
+    </div>
     <div class="pillars-grid">
-      <div class="pillar-card reveal">
-        <div class="pillar-card-icon">⚡</div>
-        <h3 data-i18n="pillar.fast">Schnell</h3>
-        <p data-i18n="pillar.fast.long">Inventuren sollen für Sie keine Belastung sein. Wir arbeiten effizient und termingerecht, damit Ihr Betrieb so wenig wie möglich beeinträchtigt wird.</p>
-      </div>
-      <div class="pillar-card reveal">
-        <div class="pillar-card-icon">🎯</div>
-        <h3 data-i18n="pillar.thorough">Gründlich</h3>
-        <p data-i18n="pillar.thorough.long">Inventuren müssen exakt und sauber durchgeführt werden. Unsere geschulten Teams liefern präzise Ergebnisse, auf die Sie sich verlassen können.</p>
-      </div>
-      <div class="pillar-card reveal">
-        <div class="pillar-card-icon">🔄</div>
-        <h3 data-i18n="pillar.flexible">Flexibel</h3>
-        <p data-i18n="pillar.flexible.long">Inventuren sollen auf Ihre Wünsche zugeschnitten sein. Ob Vollaufnahme, Teilinventur oder Sonderaufgaben – wir passen uns Ihren Anforderungen an.</p>
-      </div>
-      <div class="pillar-card reveal">
-        <div class="pillar-card-icon">✅</div>
-        <h3 data-i18n="pillar.reliable">Zuverlässig</h3>
-        <p data-i18n="pillar.reliable.long">Inventuren müssen planbar sein und reibungslos verlaufen. Mit uns wissen Sie genau, wann und wie Ihre Inventur stattfindet.</p>
-      </div>
+      <div class="pillar-card reveal"><div class="pillar-card-icon">⚡</div><h3 data-i18n="w.fast.s">Schnell</h3><p data-i18n="p.fast.l">Inventuren sollen für Sie keine Belastung sein. Wir arbeiten effizient und termingerecht, damit Ihr Betrieb so wenig wie möglich beeinträchtigt wird.</p></div>
+      <div class="pillar-card reveal"><div class="pillar-card-icon">🎯</div><h3 data-i18n="w.thorough.s">Gründlich</h3><p data-i18n="p.thorough.l">Inventuren müssen exakt und sauber durchgeführt werden. Unsere geschulten Teams liefern präzise Ergebnisse, auf die Sie sich verlassen können.</p></div>
+      <div class="pillar-card reveal"><div class="pillar-card-icon">🔄</div><h3 data-i18n="w.flexible.s">Flexibel</h3><p data-i18n="p.flexible.l">Inventuren sollen auf Ihre Wünsche zugeschnitten sein. Ob Vollaufnahme, Teilinventur oder Sonderaufgaben – wir passen uns an.</p></div>
+      <div class="pillar-card reveal"><div class="pillar-card-icon">✅</div><h3 data-i18n="w.reliable.s">Zuverlässig</h3><p data-i18n="p.reliable.l">Inventuren müssen planbar sein und reibungslos verlaufen. Mit uns wissen Sie genau, wann und wie Ihre Inventur stattfindet.</p></div>
     </div>
   </div>
 </section>
@@ -564,77 +385,43 @@
 <!-- SERVICES -->
 <section id="services" class="section">
   <div class="container">
-    <p class="section-label" data-i18n="services.label">Leistungen</p>
-    <h2 class="section-title" data-i18n="services.title">Unser Aufgabengebiet</h2>
-    <p class="section-sub" data-i18n="services.sub">Von der Jahresinventur bis zur Schließungsinventur – wir bieten das gesamte Spektrum professioneller Inventurdienstleistungen.</p>
+    <div class="reveal">
+      <p class="section-label" data-i18n="svc.label">Leistungen</p>
+      <h2 class="section-title" data-i18n="svc.title">Unser Aufgabengebiet</h2>
+      <p class="section-sub" data-i18n="svc.sub">Von der Jahresinventur bis zur Schließungsinventur – das gesamte Spektrum professioneller Inventurdienstleistungen.</p>
+    </div>
     <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-num">1</div>
-        <h3 data-i18n="svc1.title">Bilanzinventuren</h3>
-        <p data-i18n="svc1.desc">Jahresinventuren für eine korrekte und gesetzeskonforme Bilanzierung Ihrer Bestände.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">2</div>
-        <h3 data-i18n="svc2.title">Zwischeninventuren</h3>
-        <p data-i18n="svc2.desc">Teil- oder Testinventuren zur Überprüfung Ihrer Bestände zwischen den Jahresabschlüssen.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">3</div>
-        <h3 data-i18n="svc3.title">Übergabeinventuren</h3>
-        <p data-i18n="svc3.desc">Professionelle Bestandsaufnahme bei Übergabe an Einzelhändler oder Betreiberwechsel.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">4</div>
-        <h3 data-i18n="svc4.title">Bestandsaufnahme für Versicherungen</h3>
-        <p data-i18n="svc4.desc">Ermittlung des Bestandswertes nach Feuer- oder Wasserschäden für Versicherungszwecke.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">5</div>
-        <h3 data-i18n="svc5.title">Schließungsinventuren mit Verräumung</h3>
-        <p data-i18n="svc5.desc">Bei Geschäftsaufgabe mit Verpacken der Ware zum Versenden – wir kümmern uns um alles.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">6</div>
-        <h3 data-i18n="svc6.title">Inventur für Insolvenzverwalter</h3>
-        <p data-i18n="svc6.desc">Bestandsaufnahme der Inventar- und Handelsgüter für Insolvenzverwalter.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">7</div>
-        <h3 data-i18n="svc7.title">Regalservice</h3>
-        <p data-i18n="svc7.desc">Professionelle Verräumung der Ware in den Markt nach Ihren Vorgaben.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">8</div>
-        <h3 data-i18n="svc8.title">Testkäufe</h3>
-        <p data-i18n="svc8.desc">Testkäufe nach Ihren Kriterien zur Qualitätssicherung Ihres Kundenerlebnisses.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">9</div>
-        <h3 data-i18n="svc9.title">Marktbeurteilungen</h3>
-        <p data-i18n="svc9.desc">Systematische Marktbegehungen nach Ihren Anforderungen und Kriterien.</p>
-      </div>
+      <div class="service-card reveal"><div class="service-num">1</div><h3 data-i18n="s1.t">Bilanzinventuren</h3><p data-i18n="s1.d">Jahresinventuren für eine korrekte und gesetzeskonforme Bilanzierung Ihrer Bestände.</p></div>
+      <div class="service-card reveal"><div class="service-num">2</div><h3 data-i18n="s2.t">Zwischeninventuren</h3><p data-i18n="s2.d">Teil- oder Testinventuren zur Überprüfung Ihrer Bestände zwischen den Jahresabschlüssen.</p></div>
+      <div class="service-card reveal"><div class="service-num">3</div><h3 data-i18n="s3.t">Übergabeinventuren</h3><p data-i18n="s3.d">Professionelle Bestandsaufnahme bei Übergabe an Einzelhändler oder Betreiberwechsel.</p></div>
+      <div class="service-card reveal"><div class="service-num">4</div><h3 data-i18n="s4.t">Bestandsaufnahme für Versicherungen</h3><p data-i18n="s4.d">Ermittlung des Bestandswertes nach Feuer- oder Wasserschäden für Versicherungszwecke.</p></div>
+      <div class="service-card reveal"><div class="service-num">5</div><h3 data-i18n="s5.t">Schließungsinventuren mit Verräumung</h3><p data-i18n="s5.d">Bei Geschäftsaufgabe mit Verpacken der Ware zum Versenden – wir kümmern uns um alles.</p></div>
+      <div class="service-card reveal"><div class="service-num">6</div><h3 data-i18n="s6.t">Inventur für Insolvenzverwalter</h3><p data-i18n="s6.d">Bestandsaufnahme der Inventar- und Handelsgüter für Insolvenzverwalter.</p></div>
+      <div class="service-card reveal"><div class="service-num">7</div><h3 data-i18n="s7.t">Regalservice</h3><p data-i18n="s7.d">Professionelle Verräumung der Ware in den Markt nach Ihren Vorgaben.</p></div>
+      <div class="service-card reveal"><div class="service-num">8</div><h3 data-i18n="s8.t">Testkäufe</h3><p data-i18n="s8.d">Testkäufe nach Ihren Kriterien zur Qualitätssicherung Ihres Kundenerlebnisses.</p></div>
+      <div class="service-card reveal"><div class="service-num">9</div><h3 data-i18n="s9.t">Marktbeurteilungen</h3><p data-i18n="s9.d">Systematische Marktbegehungen nach Ihren Anforderungen und Kriterien.</p></div>
     </div>
   </div>
 </section>
 
 <!-- STATS -->
 <section id="stats">
-  <div class="stats-grid reveal">
-    <div class="stat-item">
-      <div class="stat-num">1.200+</div>
-      <div class="stat-label" data-i18n="stat1.label">Inventuren pro Jahr</div>
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num-wrap"><span class="stat-num" data-target="1200" data-suffix="+">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label" data-i18n="stat1.l">Inventuren pro Jahr</div>
     </div>
-    <div class="stat-item">
-      <div class="stat-num">9</div>
-      <div class="stat-label" data-i18n="stat2.label">Dienstleistungsbereiche</div>
+    <div class="stat-item reveal">
+      <div class="stat-num-wrap"><span class="stat-num" data-target="9" data-suffix="">0</span></div>
+      <div class="stat-label" data-i18n="stat2.l">Dienstleistungsbereiche</div>
     </div>
-    <div class="stat-item">
-      <div class="stat-num">DE</div>
-      <div class="stat-label" data-i18n="stat3.label">Deutschlandweit tätig</div>
+    <div class="stat-item reveal">
+      <div class="stat-num-wrap"><span style="font-family:'Montserrat',sans-serif;font-size:clamp(2.5rem,4vw,3.5rem);font-weight:900;color:#fff;">DE</span></div>
+      <div class="stat-label" data-i18n="stat3.l">Deutschlandweit tätig</div>
     </div>
-    <div class="stat-item">
-      <div class="stat-num">30+</div>
-      <div class="stat-label" data-i18n="stat4.label">Referenzkunden</div>
+    <div class="stat-item reveal">
+      <div class="stat-num-wrap"><span class="stat-num" data-target="30" data-suffix="">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label" data-i18n="stat4.l">Referenzkunden</div>
     </div>
   </div>
 </section>
@@ -642,51 +429,23 @@
 <!-- REFERENCES -->
 <section id="references" class="section">
   <div class="container">
-    <p class="section-label" data-i18n="ref.label">Referenzen</p>
-    <h2 class="section-title" data-i18n="ref.title">Unsere Kunden vertrauen uns</h2>
-    <p class="section-sub" data-i18n="ref.sub">Bekannte Namen aus Handel und Industrie – deutschlandweit und über alle Branchen hinweg.</p>
-    <div class="ref-categories">
+    <div class="reveal">
+      <p class="section-label" data-i18n="ref.label">Referenzen</p>
+      <h2 class="section-title" data-i18n="ref.title">Unsere Kunden vertrauen uns</h2>
+      <p class="section-sub" data-i18n="ref.sub">Bekannte Namen aus Handel und Industrie – deutschlandweit und branchenübergreifend.</p>
+    </div>
+    <div class="ref-grid">
       <div class="ref-cat reveal">
-        <div class="ref-cat-title" data-i18n="ref.textile">Textilhandel</div>
-        <div class="ref-names">
-          <span class="ref-tag">Baby One</span>
-          <span class="ref-tag">Baby Wals</span>
-          <span class="ref-tag">Casa Moda</span>
-          <span class="ref-tag">GDM</span>
-          <span class="ref-tag">Jakady</span>
-          <span class="ref-tag">Kenny's</span>
-          <span class="ref-tag">New Yorker</span>
-          <span class="ref-tag">Mavi Jeans</span>
-          <span class="ref-tag">NKD</span>
-          <span class="ref-tag">Planet Sport</span>
-          <span class="ref-tag">Tom Taylor</span>
-          <span class="ref-tag">Sport Scheck</span>
-          <span class="ref-tag">Van Laak</span>
-          <span class="ref-tag">Orsay</span>
-        </div>
+        <div class="ref-cat-head"><div class="ref-cat-dot"></div><h4 data-i18n="ref.textile">Textilhandel</h4></div>
+        <div class="ref-names"><span class="ref-tag">Baby One</span><span class="ref-tag">Baby Wals</span><span class="ref-tag">Casa Moda</span><span class="ref-tag">GDM</span><span class="ref-tag">Jakady</span><span class="ref-tag">Kenny's</span><span class="ref-tag">New Yorker</span><span class="ref-tag">Mavi Jeans</span><span class="ref-tag">NKD</span><span class="ref-tag">Planet Sport</span><span class="ref-tag">Tom Taylor</span><span class="ref-tag">Sport Scheck</span><span class="ref-tag">Van Laak</span><span class="ref-tag">Orsay</span></div>
       </div>
       <div class="ref-cat reveal">
-        <div class="ref-cat-title" data-i18n="ref.food">Lebensmittel & Märkte</div>
-        <div class="ref-names">
-          <span class="ref-tag">Edeka</span>
-          <span class="ref-tag">Netto</span>
-          <span class="ref-tag">Eurospar</span>
-          <span class="ref-tag">Intermarche</span>
-          <span class="ref-tag">CAP Märkte</span>
-          <span class="ref-tag">Ihr Platz / Drospa</span>
-          <span class="ref-tag">SPAR</span>
-          <span class="ref-tag">Marktkauf</span>
-          <span class="ref-tag">C&A</span>
-        </div>
+        <div class="ref-cat-head"><div class="ref-cat-dot"></div><h4 data-i18n="ref.food">Lebensmittel & Märkte</h4></div>
+        <div class="ref-names"><span class="ref-tag">Edeka</span><span class="ref-tag">Netto</span><span class="ref-tag">Eurospar</span><span class="ref-tag">Intermarche</span><span class="ref-tag">CAP Märkte</span><span class="ref-tag">Ihr Platz / Drospa</span><span class="ref-tag">SPAR</span><span class="ref-tag">Marktkauf</span><span class="ref-tag">C&A</span></div>
       </div>
       <div class="ref-cat reveal">
-        <div class="ref-cat-title" data-i18n="ref.other">Weitere Branchen</div>
-        <div class="ref-names">
-          <span class="ref-tag">Hugendubel</span>
-          <span class="ref-tag">Fressnapf</span>
-          <span class="ref-tag">Burger King Non Food</span>
-          <span class="ref-tag">Wall AG Berlin</span>
-        </div>
+        <div class="ref-cat-head"><div class="ref-cat-dot"></div><h4 data-i18n="ref.other">Weitere Branchen</h4></div>
+        <div class="ref-names"><span class="ref-tag">Hugendubel</span><span class="ref-tag">Fressnapf</span><span class="ref-tag">Burger King Non Food</span><span class="ref-tag">Wall AG Berlin</span></div>
       </div>
     </div>
   </div>
@@ -695,29 +454,15 @@
 <!-- PROCESS -->
 <section id="process" class="section">
   <div class="container">
-    <p class="section-label" data-i18n="process.label">So einfach geht's</p>
-    <h2 class="section-title" data-i18n="process.title">Ihr Weg zur professionellen Inventur</h2>
+    <div class="reveal">
+      <p class="section-label" data-i18n="proc.label">So einfach geht's</p>
+      <h2 class="section-title" data-i18n="proc.title">Ihr Weg zur professionellen Inventur</h2>
+    </div>
     <div class="process-steps">
-      <div class="step reveal">
-        <div class="step-num">1</div>
-        <h3 data-i18n="step1.title">Anfrage</h3>
-        <p data-i18n="step1.desc">Nehmen Sie Kontakt auf – per Telefon, Fax oder E-Mail. Wir melden uns schnell zurück.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">2</div>
-        <h3 data-i18n="step2.title">Angebot</h3>
-        <p data-i18n="step2.desc">Wir erstellen ein individuelles Angebot, exakt zugeschnitten auf Ihre Anforderungen.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">3</div>
-        <h3 data-i18n="step3.title">Durchführung</h3>
-        <p data-i18n="step3.desc">Unsere erfahrenen Teams führen die Inventur professionell, schnell und sorgfältig durch.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">4</div>
-        <h3 data-i18n="step4.title">Ergebnis</h3>
-        <p data-i18n="step4.desc">Sie erhalten alle Ergebnisse in übersichtlicher Form – für sicheres Controlling.</p>
-      </div>
+      <div class="step reveal"><div class="step-num">1</div><h3 data-i18n="step1.t">Anfrage</h3><p data-i18n="step1.d">Nehmen Sie Kontakt auf – per Telefon, Fax oder E-Mail. Wir melden uns schnell zurück.</p></div>
+      <div class="step reveal"><div class="step-num">2</div><h3 data-i18n="step2.t">Angebot</h3><p data-i18n="step2.d">Wir erstellen ein individuelles Angebot, exakt zugeschnitten auf Ihre Anforderungen.</p></div>
+      <div class="step reveal"><div class="step-num">3</div><h3 data-i18n="step3.t">Durchführung</h3><p data-i18n="step3.d">Unsere erfahrenen Teams führen die Inventur professionell, schnell und sorgfältig durch.</p></div>
+      <div class="step reveal"><div class="step-num">4</div><h3 data-i18n="step4.t">Ergebnis</h3><p data-i18n="step4.d">Sie erhalten alle Ergebnisse in übersichtlicher Form – für sicheres Controlling.</p></div>
     </div>
   </div>
 </section>
@@ -725,117 +470,63 @@
 <!-- JOBS -->
 <section id="jobs" class="section">
   <div class="container">
-    <p class="section-label" style="color:rgba(255,255,255,.5)" data-i18n="jobs.label">Karriere</p>
-    <h2 class="section-title jobs-title" data-i18n="jobs.title">Aktuelle Stellenangebote</h2>
-    <p class="section-sub jobs-sub" data-i18n="jobs.sub">Wir freuen uns auf Ihre aussagekräftige Bewerbung per E-Mail.</p>
+    <div class="reveal">
+      <p class="section-label" data-i18n="jobs.label">Karriere</p>
+      <h2 class="section-title" data-i18n="jobs.title">Aktuelle Stellenangebote</h2>
+      <p class="section-sub" data-i18n="jobs.sub">Wir freuen uns auf Ihre aussagekräftige Bewerbung per E-Mail.</p>
+    </div>
     <div class="jobs-grid">
-      <div class="job-card reveal">
-        <div class="job-icon">👔</div>
-        <div>
-          <h3 data-i18n="job1.title">Inventurleiter (m/w/d)</h3>
-          <p data-i18n="job1.desc">Deutschlandweiter Einsatz · Festanstellung · ab sofort</p>
-        </div>
-      </div>
-      <div class="job-card reveal">
-        <div class="job-icon">📦</div>
-        <div>
-          <h3 data-i18n="job2.title">Inventuraufnehmer / Zähler (m/w/d)</h3>
-          <p data-i18n="job2.desc">Deutschlandweiter Einsatz · Teilzeit/Vollzeit · ab sofort</p>
-        </div>
-      </div>
+      <div class="job-card reveal"><div class="job-icon">👔</div><div><h3 data-i18n="job1.t">Inventurleiter (m/w/d)</h3><p data-i18n="job1.d">Deutschlandweiter Einsatz · Festanstellung · ab sofort</p></div></div>
+      <div class="job-card reveal"><div class="job-icon">📦</div><div><h3 data-i18n="job2.t">Inventuraufnehmer / Zähler (m/w/d)</h3><p data-i18n="job2.d">Deutschlandweiter Einsatz · Teilzeit/Vollzeit · ab sofort</p></div></div>
     </div>
-    <div class="jobs-cta">
-      <a href="mailto:Lothar.Fuhrmann@inventurdienstleister.com" data-i18n="jobs.cta">Jetzt bewerben →</a>
-    </div>
+    <div class="jobs-apply"><a href="mailto:Lothar.Fuhrmann@inventurdienstleister.com" data-i18n="jobs.cta">Jetzt bewerben →</a></div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" class="section">
   <div class="container">
-    <p class="section-label" data-i18n="contact.label">Kontakt</p>
-    <h2 class="section-title" data-i18n="contact.title">Sprechen Sie uns an</h2>
+    <div class="reveal">
+      <p class="section-label" data-i18n="contact.label">Kontakt</p>
+      <h2 class="section-title" data-i18n="contact.title">Sprechen Sie uns an</h2>
+    </div>
     <div class="contact-grid">
-      <div class="contact-info reveal">
-        <p class="section-sub" data-i18n="contact.sub" style="margin-bottom:0;">Wir freuen uns auf Ihre Anfrage. Fordern Sie jetzt ein unverbindliches Angebot an.</p>
-        <div class="contact-info-items">
-          <div class="contact-item">
-            <div class="contact-item-icon">📍</div>
-            <div>
-              <h4 data-i18n="contact.address.label">Adresse</h4>
-              <p>Inventurdienstleister Lothar Fuhrmann<br>Tieflandstraße 10<br>12621 Berlin</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">📞</div>
-            <div>
-              <h4 data-i18n="contact.phone.label">Telefon</h4>
-              <p><a href="tel:+493065017989">030 / 65 01 79 89</a><br>
-              <span style="font-size:.85rem;color:var(--text-mid)" data-i18n="contact.mobile">Mobil:</span> <a href="tel:+491723905355">0172 / 390 53 55</a></p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">📠</div>
-            <div>
-              <h4 data-i18n="contact.fax.label">Telefax</h4>
-              <p>030 / 65 01 77 81</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">✉️</div>
-            <div>
-              <h4>E-Mail</h4>
-              <p><a href="mailto:Lothar.Fuhrmann@inventurdienstleister.com">Lothar.Fuhrmann@<br>inventurdienstleister.com</a></p>
-            </div>
-          </div>
+      <div class="reveal">
+        <p class="section-sub" style="margin-bottom:0" data-i18n="contact.sub">Wir freuen uns auf Ihre Anfrage. Fordern Sie jetzt ein unverbindliches Angebot an.</p>
+        <div class="c-list">
+          <div class="c-item"><div class="c-icon">📍</div><div><h4 data-i18n="c.addr">Adresse</h4><p>Inventurdienstleister Lothar Fuhrmann<br>Tieflandstraße 10, 12621 Berlin</p></div></div>
+          <div class="c-item"><div class="c-icon">📞</div><div><h4 data-i18n="c.phone">Telefon</h4><p><a href="tel:+493065017989">030 / 65 01 79 89</a><br><span style="font-size:.85rem;color:var(--text-light)" data-i18n="c.mobile">Mobil:</span> <a href="tel:+491723905355">0172 / 390 53 55</a></p></div></div>
+          <div class="c-item"><div class="c-icon">📠</div><div><h4 data-i18n="c.fax">Telefax</h4><p>030 / 65 01 77 81</p></div></div>
+          <div class="c-item"><div class="c-icon">✉️</div><div><h4>E-Mail</h4><p><a href="mailto:Lothar.Fuhrmann@inventurdienstleister.com">Lothar.Fuhrmann@inventurdienstleister.com</a></p></div></div>
         </div>
       </div>
       <div class="contact-form reveal">
         <h3 class="form-title" data-i18n="form.title">Unverbindliche Anfrage senden</h3>
         <div class="form-row">
-          <div class="field">
-            <label data-i18n="form.name">Ihr Name</label>
-            <input type="text" placeholder="Max Mustermann" />
-          </div>
-          <div class="field">
-            <label data-i18n="form.company">Unternehmen</label>
-            <input type="text" placeholder="Musterfirma GmbH" />
-          </div>
+          <div class="field"><label data-i18n="f.name">Ihr Name</label><input type="text" placeholder="Max Mustermann" /></div>
+          <div class="field"><label data-i18n="f.company">Unternehmen</label><input type="text" placeholder="Musterfirma GmbH" /></div>
         </div>
         <div class="form-row">
-          <div class="field">
-            <label data-i18n="form.email">E-Mail</label>
-            <input type="email" placeholder="max@musterfirma.de" />
-          </div>
-          <div class="field">
-            <label data-i18n="form.phone">Telefon</label>
-            <input type="tel" placeholder="030 / 000 000" />
-          </div>
+          <div class="field"><label data-i18n="f.email">E-Mail</label><input type="email" placeholder="max@musterfirma.de" /></div>
+          <div class="field"><label data-i18n="f.phone">Telefon</label><input type="tel" placeholder="030 / 000 000" /></div>
         </div>
         <div class="field">
-          <label data-i18n="form.service">Gewünschte Leistung</label>
+          <label data-i18n="f.service">Gewünschte Leistung</label>
           <select>
-            <option value="" data-i18n="form.service.default">Bitte wählen…</option>
-            <option data-i18n="form.svc1">Bilanzinventur (Jahresinventur)</option>
-            <option data-i18n="form.svc2">Zwischeninventur</option>
-            <option data-i18n="form.svc3">Übergabeinventur</option>
-            <option data-i18n="form.svc4">Versicherungsbestandsaufnahme</option>
-            <option data-i18n="form.svc5">Schließungsinventur</option>
-            <option data-i18n="form.svc6">Inventur für Insolvenzverwalter</option>
-            <option data-i18n="form.svc7">Regalservice</option>
-            <option data-i18n="form.svc8">Testkäufe</option>
-            <option data-i18n="form.svc9">Marktbeurteilungen</option>
-            <option data-i18n="form.svc0">Sonstiges</option>
+            <option data-i18n="f.s0">Bitte wählen…</option>
+            <option data-i18n="s1.t">Bilanzinventur</option>
+            <option data-i18n="s2.t">Zwischeninventur</option>
+            <option data-i18n="s3.t">Übergabeinventur</option>
+            <option data-i18n="s4.t">Versicherungsbestandsaufnahme</option>
+            <option data-i18n="s5.t">Schließungsinventur</option>
+            <option data-i18n="s6.t">Inventur für Insolvenzverwalter</option>
+            <option data-i18n="s7.t">Regalservice</option>
+            <option data-i18n="s8.t">Testkäufe</option>
+            <option data-i18n="s9.t">Marktbeurteilungen</option>
           </select>
         </div>
-        <div class="field">
-          <label data-i18n="form.message">Ihre Nachricht</label>
-          <textarea placeholder="Beschreiben Sie kurz Ihr Anliegen…"></textarea>
-        </div>
-        <button class="form-btn" onclick="handleFormSubmit()">
-          <span data-i18n="form.submit">Anfrage senden</span>
-          <span>→</span>
-        </button>
+        <div class="field"><label data-i18n="f.msg">Ihre Nachricht</label><textarea placeholder="Beschreiben Sie kurz Ihr Anliegen…"></textarea></div>
+        <button class="form-btn" onclick="handleSubmit()"><span data-i18n="f.send">Anfrage senden</span> →</button>
       </div>
     </div>
   </div>
@@ -846,356 +537,200 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="logo_reversed.png" alt="Inventurdienstleister Lothar Fuhrmann" />
-        <p data-i18n="footer.tagline">Ihr zuverlässiger Partner für professionelle Inventuren aller Art – schnell, gründlich, flexibel und zuverlässig.</p>
+        <div class="footer-mark"><span class="footer-mark-badge">I</span><span data-i18n="nav.brand">nventurdienstleister</span></div>
+        <p data-i18n="footer.tag">Ihr zuverlässiger Partner für professionelle Inventuren aller Art – schnell, gründlich, flexibel und zuverlässig.</p>
       </div>
       <div class="footer-col">
-        <h4 data-i18n="footer.leistungen">Leistungen</h4>
+        <h4 data-i18n="footer.svc">Leistungen</h4>
         <ul>
-          <li><a href="#services" data-i18n="footer.svc1">Bilanzinventuren</a></li>
-          <li><a href="#services" data-i18n="footer.svc2">Zwischeninventuren</a></li>
-          <li><a href="#services" data-i18n="footer.svc3">Übergabeinventuren</a></li>
-          <li><a href="#services" data-i18n="footer.svc4">Schließungsinventuren</a></li>
-          <li><a href="#services" data-i18n="footer.svc5">Testkäufe</a></li>
-          <li><a href="#services" data-i18n="footer.svc6">Marktbeurteilungen</a></li>
+          <li><a href="#services" data-i18n="s1.t">Bilanzinventuren</a></li>
+          <li><a href="#services" data-i18n="s2.t">Zwischeninventuren</a></li>
+          <li><a href="#services" data-i18n="s3.t">Übergabeinventuren</a></li>
+          <li><a href="#services" data-i18n="s5.t">Schließungsinventuren</a></li>
+          <li><a href="#services" data-i18n="s8.t">Testkäufe</a></li>
+          <li><a href="#services" data-i18n="s9.t">Marktbeurteilungen</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4 data-i18n="footer.company">Unternehmen</h4>
+        <h4 data-i18n="footer.co">Unternehmen</h4>
         <ul>
-          <li><a href="#about" data-i18n="footer.about">Über uns</a></li>
-          <li><a href="#references" data-i18n="footer.references">Referenzen</a></li>
-          <li><a href="#jobs" data-i18n="footer.jobs">Jobs</a></li>
-          <li><a href="#contact" data-i18n="footer.contact">Kontakt</a></li>
-          <li><a href="#impressum" data-i18n="footer.impressum">Impressum</a></li>
-          <li><a href="#impressum" data-i18n="footer.privacy">Datenschutz</a></li>
+          <li><a href="#about"      data-i18n="nav.about">Über uns</a></li>
+          <li><a href="#references" data-i18n="nav.references">Referenzen</a></li>
+          <li><a href="#jobs"       data-i18n="nav.jobs">Jobs</a></li>
+          <li><a href="#contact"    data-i18n="nav.contact">Kontakt</a></li>
+          <li><a href="#" data-i18n="footer.impr">Impressum</a></li>
+          <li><a href="#" data-i18n="footer.priv">Datenschutz</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Inventurdienstleister Lothar Fuhrmann · Tieflandstraße 10, 12621 Berlin</span>
-      <div style="display:flex;gap:1.5rem;">
-        <a href="#impressum" data-i18n="footer.impressum">Impressum</a>
-        <a href="#impressum" data-i18n="footer.privacy">Datenschutz</a>
-      </div>
+      <div style="display:flex;gap:1.5rem;"><a href="#" data-i18n="footer.impr">Impressum</a><a href="#" data-i18n="footer.priv">Datenschutz</a></div>
     </div>
   </div>
 </footer>
-
-<!-- IMPRESSUM (hidden section for legal) -->
-<div id="impressum" style="display:none;"></div>
 
 <script>
   document.documentElement.classList.add('js-ready');
 
   /* ── i18n ── */
-  const i18n = {
-    de: {
-      'nav.about':      'Über uns',
-      'nav.services':   'Leistungen',
-      'nav.references': 'Referenzen',
-      'nav.jobs':       'Jobs',
-      'nav.contact':    'Kontakt',
-      'hero.eyebrow':   'Ihr professioneller Inventurpartner',
-      'hero.desc':      'Wir führen deutschlandweit Inventuren aller Art, Testkäufe und Marktbeurteilungen für Handel und Industrie durch – damit Inventuren keine Belastung mehr für Sie sind.',
-      'hero.cta1':      'Jetzt Angebot anfragen',
-      'hero.cta2':      'Unsere Leistungen',
-      'stat1':          'Inventuren pro Jahr',
-      'stat2':          'Deutschlandweit',
-      'stat3':          'Jahre Erfahrung',
-      'pillar.fast':    'Schnell',
-      'pillar.fast.desc': 'Inventuren sollen für Sie keine Belastung sein.',
-      'pillar.thorough': 'Gründlich',
-      'pillar.thorough.desc': 'Exakt und sauber durchgeführt.',
-      'pillar.flexible': 'Flexibel',
-      'pillar.flexible.desc': 'Zugeschnitten auf Ihre Wünsche.',
-      'pillar.reliable': 'Zuverlässig',
-      'pillar.reliable.desc': 'Planbar und reibungslos.',
-      'about.label':    'Über uns',
-      'about.title':    'Inventuren aller Art – bundesweit und professionell',
-      'about.p1':       'Wir führen deutschlandweit Inventuren aller Art, Testkäufe und Marktbeurteilungen für Handel und Industrie durch. Mit unseren festen Inventurteams und modernster Technik sind wir Ihr verlässlicher Partner.',
-      'about.p2':       'Unsere festen Inventurteams bieten Ihnen: geringen Eigenpersonalbedarf, weniger Organisationsaufwand, einen schnelleren Inventurablauf und ein besseres Controlling – was in der Summe zu einer deutlichen Kostenersparnis für Sie führt.',
-      'about.quote':    '„Meine Inventurteams und ich haben ein Ziel: Inventuren dürfen für Sie keine Belastung mehr sein."',
-      'adv1.title':     'Geringer Eigenpersonalbedarf',
-      'adv1.desc':      'Unsere erfahrenen Teams übernehmen die gesamte Inventurdurchführung.',
-      'adv2.title':     'Weniger Organisationsaufwand',
-      'adv2.desc':      'Wir koordinieren alles – von der Planung bis zum Abschluss.',
-      'adv3.title':     'Schnellerer Inventurablauf',
-      'adv3.desc':      'Modernste Technik und eingespielte Teams garantieren maximale Effizienz.',
-      'adv4.title':     'Besseres Controlling',
-      'adv4.desc':      'Präzise Ergebnisse für sichere Geschäftsentscheidungen.',
-      'pillars.label':  'Unsere Versprechen',
-      'pillars.title':  'Was uns auszeichnet',
-      'pillars.sub':    'Vier Grundsätze, die uns seit Jahren zum verlässlichen Inventurpartner für Handel und Industrie machen.',
-      'pillar.fast.long': 'Inventuren sollen für Sie keine Belastung sein. Wir arbeiten effizient und termingerecht, damit Ihr Betrieb so wenig wie möglich beeinträchtigt wird.',
-      'pillar.thorough.long': 'Inventuren müssen exakt und sauber durchgeführt werden. Unsere geschulten Teams liefern präzise Ergebnisse, auf die Sie sich verlassen können.',
-      'pillar.flexible.long': 'Inventuren sollen auf Ihre Wünsche zugeschnitten sein. Ob Vollaufnahme, Teilinventur oder Sonderaufgaben – wir passen uns Ihren Anforderungen an.',
-      'pillar.reliable.long': 'Inventuren müssen planbar sein und reibungslos verlaufen. Mit uns wissen Sie genau, wann und wie Ihre Inventur stattfindet.',
-      'services.label': 'Leistungen',
-      'services.title': 'Unser Aufgabengebiet',
-      'services.sub':   'Von der Jahresinventur bis zur Schließungsinventur – wir bieten das gesamte Spektrum professioneller Inventurdienstleistungen.',
-      'svc1.title':     'Bilanzinventuren',
-      'svc1.desc':      'Jahresinventuren für eine korrekte und gesetzeskonforme Bilanzierung Ihrer Bestände.',
-      'svc2.title':     'Zwischeninventuren',
-      'svc2.desc':      'Teil- oder Testinventuren zur Überprüfung Ihrer Bestände zwischen den Jahresabschlüssen.',
-      'svc3.title':     'Übergabeinventuren',
-      'svc3.desc':      'Professionelle Bestandsaufnahme bei Übergabe an Einzelhändler oder Betreiberwechsel.',
-      'svc4.title':     'Bestandsaufnahme für Versicherungen',
-      'svc4.desc':      'Ermittlung des Bestandswertes nach Feuer- oder Wasserschäden für Versicherungszwecke.',
-      'svc5.title':     'Schließungsinventuren mit Verräumung',
-      'svc5.desc':      'Bei Geschäftsaufgabe mit Verpacken der Ware zum Versenden – wir kümmern uns um alles.',
-      'svc6.title':     'Inventur für Insolvenzverwalter',
-      'svc6.desc':      'Bestandsaufnahme der Inventar- und Handelsgüter für Insolvenzverwalter.',
-      'svc7.title':     'Regalservice',
-      'svc7.desc':      'Professionelle Verräumung der Ware in den Markt nach Ihren Vorgaben.',
-      'svc8.title':     'Testkäufe',
-      'svc8.desc':      'Testkäufe nach Ihren Kriterien zur Qualitätssicherung Ihres Kundenerlebnisses.',
-      'svc9.title':     'Marktbeurteilungen',
-      'svc9.desc':      'Systematische Marktbegehungen nach Ihren Anforderungen und Kriterien.',
-      'stat1.label':    'Inventuren pro Jahr',
-      'stat2.label':    'Dienstleistungsbereiche',
-      'stat3.label':    'Deutschlandweit tätig',
-      'stat4.label':    'Referenzkunden',
-      'ref.label':      'Referenzen',
-      'ref.title':      'Unsere Kunden vertrauen uns',
-      'ref.sub':        'Bekannte Namen aus Handel und Industrie – deutschlandweit und über alle Branchen hinweg.',
-      'ref.textile':    'Textilhandel',
-      'ref.food':       'Lebensmittel & Märkte',
-      'ref.other':      'Weitere Branchen',
-      'process.label':  'So einfach geht\'s',
-      'process.title':  'Ihr Weg zur professionellen Inventur',
-      'step1.title':    'Anfrage',
-      'step1.desc':     'Nehmen Sie Kontakt auf – per Telefon, Fax oder E-Mail. Wir melden uns schnell zurück.',
-      'step2.title':    'Angebot',
-      'step2.desc':     'Wir erstellen ein individuelles Angebot, exakt zugeschnitten auf Ihre Anforderungen.',
-      'step3.title':    'Durchführung',
-      'step3.desc':     'Unsere erfahrenen Teams führen die Inventur professionell, schnell und sorgfältig durch.',
-      'step4.title':    'Ergebnis',
-      'step4.desc':     'Sie erhalten alle Ergebnisse in übersichtlicher Form – für sicheres Controlling.',
-      'jobs.label':     'Karriere',
-      'jobs.title':     'Aktuelle Stellenangebote',
-      'jobs.sub':       'Wir freuen uns auf Ihre aussagekräftige Bewerbung per E-Mail.',
-      'job1.title':     'Inventurleiter (m/w/d)',
-      'job1.desc':      'Deutschlandweiter Einsatz · Festanstellung · ab sofort',
-      'job2.title':     'Inventuraufnehmer / Zähler (m/w/d)',
-      'job2.desc':      'Deutschlandweiter Einsatz · Teilzeit/Vollzeit · ab sofort',
-      'jobs.cta':       'Jetzt bewerben →',
-      'contact.label':  'Kontakt',
-      'contact.title':  'Sprechen Sie uns an',
-      'contact.sub':    'Wir freuen uns auf Ihre Anfrage. Fordern Sie jetzt ein unverbindliches Angebot an.',
-      'contact.address.label': 'Adresse',
-      'contact.phone.label': 'Telefon',
-      'contact.fax.label': 'Telefax',
-      'contact.mobile': 'Mobil:',
-      'form.title':     'Unverbindliche Anfrage senden',
-      'form.name':      'Ihr Name',
-      'form.company':   'Unternehmen',
-      'form.email':     'E-Mail',
-      'form.phone':     'Telefon',
-      'form.service':   'Gewünschte Leistung',
-      'form.service.default': 'Bitte wählen…',
-      'form.svc1':      'Bilanzinventur (Jahresinventur)',
-      'form.svc2':      'Zwischeninventur',
-      'form.svc3':      'Übergabeinventur',
-      'form.svc4':      'Versicherungsbestandsaufnahme',
-      'form.svc5':      'Schließungsinventur',
-      'form.svc6':      'Inventur für Insolvenzverwalter',
-      'form.svc7':      'Regalservice',
-      'form.svc8':      'Testkäufe',
-      'form.svc9':      'Marktbeurteilungen',
-      'form.svc0':      'Sonstiges',
-      'form.message':   'Ihre Nachricht',
-      'form.submit':    'Anfrage senden',
-      'footer.tagline': 'Ihr zuverlässiger Partner für professionelle Inventuren aller Art – schnell, gründlich, flexibel und zuverlässig.',
-      'footer.leistungen': 'Leistungen',
-      'footer.svc1':    'Bilanzinventuren',
-      'footer.svc2':    'Zwischeninventuren',
-      'footer.svc3':    'Übergabeinventuren',
-      'footer.svc4':    'Schließungsinventuren',
-      'footer.svc5':    'Testkäufe',
-      'footer.svc6':    'Marktbeurteilungen',
-      'footer.company': 'Unternehmen',
-      'footer.about':   'Über uns',
-      'footer.references': 'Referenzen',
-      'footer.jobs':    'Jobs',
-      'footer.contact': 'Kontakt',
-      'footer.impressum': 'Impressum',
-      'footer.privacy': 'Datenschutz',
+  const T = {
+    de:{
+      'nav.brand':'nventurdienstleister','nav.about':'Über uns','nav.services':'Leistungen','nav.references':'Referenzen','nav.jobs':'Jobs','nav.contact':'Kontakt',
+      'hero.eyebrow':'Ihr professioneller Inventurpartner',
+      'w.fast':'schnell.','w.thorough':'gründlich.','w.flexible':'flexibel.','w.reliable':'zuverlässig.',
+      'w.fast.s':'Schnell','w.thorough.s':'Gründlich','w.flexible.s':'Flexibel','w.reliable.s':'Zuverlässig',
+      'hero.desc':'Wir führen deutschlandweit Inventuren aller Art, Testkäufe und Marktbeurteilungen für Handel und Industrie durch – damit Inventuren keine Belastung mehr für Sie sind.',
+      'hero.cta1':'Jetzt Angebot anfragen','hero.cta2':'Unsere Leistungen','hero.panel.title':'Was uns auszeichnet',
+      'p.fast':'Keine Belastung für Ihren Betrieb.','p.thorough':'Exakt und sauber durchgeführt.','p.flexible':'Zugeschnitten auf Ihre Wünsche.','p.reliable':'Planbar und reibungslos.',
+      'p.fast.l':'Inventuren sollen für Sie keine Belastung sein. Wir arbeiten effizient und termingerecht, damit Ihr Betrieb so wenig wie möglich beeinträchtigt wird.',
+      'p.thorough.l':'Inventuren müssen exakt und sauber durchgeführt werden. Unsere geschulten Teams liefern präzise Ergebnisse, auf die Sie sich verlassen können.',
+      'p.flexible.l':'Inventuren sollen auf Ihre Wünsche zugeschnitten sein. Ob Vollaufnahme, Teilinventur oder Sonderaufgaben – wir passen uns an.',
+      'p.reliable.l':'Inventuren müssen planbar sein und reibungslos verlaufen. Mit uns wissen Sie genau, wann und wie Ihre Inventur stattfindet.',
+      'stat1':'Inventuren / Jahr','stat2':'Deutschlandweit','stat3':'Jahre Erfahrung',
+      'stat1.l':'Inventuren pro Jahr','stat2.l':'Dienstleistungsbereiche','stat3.l':'Deutschlandweit tätig','stat4.l':'Referenzkunden',
+      'scroll':'Scrollen',
+      'about.label':'Über uns','about.title':'Inventuren aller Art – bundesweit und professionell',
+      'about.p1':'Wir führen deutschlandweit Inventuren aller Art, Testkäufe und Marktbeurteilungen für Handel und Industrie durch. Mit unseren festen Inventurteams und modernster Technik sind wir Ihr verlässlicher Partner.',
+      'about.p2':'Unsere festen Teams bieten Ihnen geringen Eigenpersonalbedarf, weniger Organisationsaufwand, schnelleren Inventurablauf und besseres Controlling – was letztlich zu einer deutlichen Kostenersparnis führt.',
+      'about.quote':'„Meine Inventurteams und ich haben ein Ziel: Inventuren dürfen für Sie keine Belastung mehr sein."',
+      'adv1.t':'Geringer Eigenpersonalbedarf','adv1.d':'Unsere erfahrenen Teams übernehmen die gesamte Inventurdurchführung.',
+      'adv2.t':'Weniger Organisationsaufwand','adv2.d':'Wir koordinieren alles – von der Planung bis zum Abschluss.',
+      'adv3.t':'Schnellerer Inventurablauf','adv3.d':'Modernste Technik und eingespielte Teams garantieren maximale Effizienz.',
+      'adv4.t':'Besseres Controlling','adv4.d':'Präzise Ergebnisse für sichere Geschäftsentscheidungen.',
+      'pillars.label':'Unsere Versprechen','pillars.title':'Was uns auszeichnet','pillars.sub':'Vier Grundsätze, die uns seit Jahren zum verlässlichen Inventurpartner machen.',
+      'svc.label':'Leistungen','svc.title':'Unser Aufgabengebiet','svc.sub':'Von der Jahresinventur bis zur Schließungsinventur – das gesamte Spektrum professioneller Inventurdienstleistungen.',
+      's1.t':'Bilanzinventuren','s1.d':'Jahresinventuren für eine korrekte und gesetzeskonforme Bilanzierung Ihrer Bestände.',
+      's2.t':'Zwischeninventuren','s2.d':'Teil- oder Testinventuren zur Überprüfung Ihrer Bestände zwischen den Jahresabschlüssen.',
+      's3.t':'Übergabeinventuren','s3.d':'Professionelle Bestandsaufnahme bei Übergabe an Einzelhändler oder Betreiberwechsel.',
+      's4.t':'Bestandsaufnahme für Versicherungen','s4.d':'Ermittlung des Bestandswertes nach Feuer- oder Wasserschäden für Versicherungszwecke.',
+      's5.t':'Schließungsinventuren mit Verräumung','s5.d':'Bei Geschäftsaufgabe mit Verpacken der Ware zum Versenden – wir kümmern uns um alles.',
+      's6.t':'Inventur für Insolvenzverwalter','s6.d':'Bestandsaufnahme der Inventar- und Handelsgüter für Insolvenzverwalter.',
+      's7.t':'Regalservice','s7.d':'Professionelle Verräumung der Ware in den Markt nach Ihren Vorgaben.',
+      's8.t':'Testkäufe','s8.d':'Testkäufe nach Ihren Kriterien zur Qualitätssicherung Ihres Kundenerlebnisses.',
+      's9.t':'Marktbeurteilungen','s9.d':'Systematische Marktbegehungen nach Ihren Anforderungen und Kriterien.',
+      'ref.label':'Referenzen','ref.title':'Unsere Kunden vertrauen uns','ref.sub':'Bekannte Namen aus Handel und Industrie – deutschlandweit und branchenübergreifend.',
+      'ref.textile':'Textilhandel','ref.food':'Lebensmittel & Märkte','ref.other':'Weitere Branchen',
+      'proc.label':'So einfach geht\'s','proc.title':'Ihr Weg zur professionellen Inventur',
+      'step1.t':'Anfrage','step1.d':'Nehmen Sie Kontakt auf – per Telefon, Fax oder E-Mail. Wir melden uns schnell zurück.',
+      'step2.t':'Angebot','step2.d':'Wir erstellen ein individuelles Angebot, exakt zugeschnitten auf Ihre Anforderungen.',
+      'step3.t':'Durchführung','step3.d':'Unsere erfahrenen Teams führen die Inventur professionell, schnell und sorgfältig durch.',
+      'step4.t':'Ergebnis','step4.d':'Sie erhalten alle Ergebnisse in übersichtlicher Form – für sicheres Controlling.',
+      'jobs.label':'Karriere','jobs.title':'Aktuelle Stellenangebote','jobs.sub':'Wir freuen uns auf Ihre aussagekräftige Bewerbung per E-Mail.',
+      'job1.t':'Inventurleiter (m/w/d)','job1.d':'Deutschlandweiter Einsatz · Festanstellung · ab sofort',
+      'job2.t':'Inventuraufnehmer / Zähler (m/w/d)','job2.d':'Deutschlandweiter Einsatz · Teilzeit/Vollzeit · ab sofort',
+      'jobs.cta':'Jetzt bewerben →',
+      'contact.label':'Kontakt','contact.title':'Sprechen Sie uns an','contact.sub':'Wir freuen uns auf Ihre Anfrage. Fordern Sie jetzt ein unverbindliches Angebot an.',
+      'c.addr':'Adresse','c.phone':'Telefon','c.fax':'Telefax','c.mobile':'Mobil:',
+      'form.title':'Unverbindliche Anfrage senden','f.name':'Ihr Name','f.company':'Unternehmen','f.email':'E-Mail','f.phone':'Telefon',
+      'f.service':'Gewünschte Leistung','f.s0':'Bitte wählen…','f.msg':'Ihre Nachricht','f.send':'Anfrage senden',
+      'footer.tag':'Ihr zuverlässiger Partner für professionelle Inventuren aller Art – schnell, gründlich, flexibel und zuverlässig.',
+      'footer.svc':'Leistungen','footer.co':'Unternehmen','footer.impr':'Impressum','footer.priv':'Datenschutz',
     },
-    en: {
-      'nav.about':      'About',
-      'nav.services':   'Services',
-      'nav.references': 'References',
-      'nav.jobs':       'Jobs',
-      'nav.contact':    'Contact',
-      'hero.eyebrow':   'Your professional inventory partner',
-      'hero.desc':      'We conduct inventories of all kinds, mystery shopping, and market assessments for retail and industry throughout Germany – so that inventory is no longer a burden for you.',
-      'hero.cta1':      'Request a Quote',
-      'hero.cta2':      'Our Services',
-      'stat1':          'Inventories per year',
-      'stat2':          'Nationwide',
-      'stat3':          'Years of experience',
-      'pillar.fast':    'Fast',
-      'pillar.fast.desc': 'Inventories should not be a burden for you.',
-      'pillar.thorough': 'Thorough',
-      'pillar.thorough.desc': 'Precise and clean execution.',
-      'pillar.flexible': 'Flexible',
-      'pillar.flexible.desc': 'Tailored to your requirements.',
-      'pillar.reliable': 'Reliable',
-      'pillar.reliable.desc': 'Plannable and smooth.',
-      'about.label':    'About Us',
-      'about.title':    'Inventories of all kinds – nationwide and professional',
-      'about.p1':       'We conduct inventories of all kinds, mystery shopping, and market assessments for retail and industry throughout Germany. With our dedicated inventory teams and state-of-the-art technology, we are your reliable partner.',
-      'about.p2':       'Our dedicated teams offer you: reduced need for your own staff, less organizational effort, faster inventory completion, and better controlling – which ultimately leads to significant cost savings for you.',
-      'about.quote':    '"My inventory teams and I have one goal: inventories must no longer be a burden for you."',
-      'adv1.title':     'Reduced staffing needs',
-      'adv1.desc':      'Our experienced teams handle the entire inventory process.',
-      'adv2.title':     'Less organizational effort',
-      'adv2.desc':      'We coordinate everything – from planning to completion.',
-      'adv3.title':     'Faster inventory completion',
-      'adv3.desc':      'State-of-the-art technology and experienced teams ensure maximum efficiency.',
-      'adv4.title':     'Better controlling',
-      'adv4.desc':      'Precise results for confident business decisions.',
-      'pillars.label':  'Our Promises',
-      'pillars.title':  'What sets us apart',
-      'pillars.sub':    'Four principles that have made us a trusted inventory partner for retail and industry for years.',
-      'pillar.fast.long': 'Inventories should not be a burden for you. We work efficiently and on time so that your operations are disrupted as little as possible.',
-      'pillar.thorough.long': 'Inventories must be conducted precisely and cleanly. Our trained teams deliver accurate results you can rely on.',
-      'pillar.flexible.long': 'Inventories should be tailored to your needs. Whether full inventory, partial, or special tasks – we adapt to your requirements.',
-      'pillar.reliable.long': 'Inventories must be plannable and run smoothly. With us, you know exactly when and how your inventory will take place.',
-      'services.label': 'Services',
-      'services.title': 'Our Areas of Expertise',
-      'services.sub':   'From annual inventory to closing inventory – we offer the full spectrum of professional inventory services.',
-      'svc1.title':     'Balance Sheet Inventories',
-      'svc1.desc':      'Annual inventories for correct and legally compliant accounting of your stock.',
-      'svc2.title':     'Interim Inventories',
-      'svc2.desc':      'Partial or test inventories to check your stock between annual statements.',
-      'svc3.title':     'Handover Inventories',
-      'svc3.desc':      'Professional stock taking during handover to retailers or change of operator.',
-      'svc4.title':     'Insurance Stock Assessment',
-      'svc4.desc':      'Determination of inventory value after fire or water damage for insurance purposes.',
-      'svc5.title':     'Closing Inventories with Clearance',
-      'svc5.desc':      'For business closure including packing goods for shipping – we handle everything.',
-      'svc6.title':     'Inventory for Insolvency Administrators',
-      'svc6.desc':      'Assessment of inventory and trade goods for insolvency administrators.',
-      'svc7.title':     'Shelf Service',
-      'svc7.desc':      'Professional stocking of goods according to your specifications.',
-      'svc8.title':     'Mystery Shopping',
-      'svc8.desc':      'Test purchases according to your criteria for quality assurance of your customer experience.',
-      'svc9.title':     'Market Assessments',
-      'svc9.desc':      'Systematic market walkthroughs according to your requirements and criteria.',
-      'stat1.label':    'Inventories per year',
-      'stat2.label':    'Service areas',
-      'stat3.label':    'Active nationwide',
-      'stat4.label':    'Reference clients',
-      'ref.label':      'References',
-      'ref.title':      'Our clients trust us',
-      'ref.sub':        'Well-known names from retail and industry – nationwide and across all sectors.',
-      'ref.textile':    'Textile Retail',
-      'ref.food':       'Food & Markets',
-      'ref.other':      'Other Industries',
-      'process.label':  'How it works',
-      'process.title':  'Your path to a professional inventory',
-      'step1.title':    'Request',
-      'step1.desc':     'Contact us – by phone, fax, or email. We respond quickly.',
-      'step2.title':    'Quote',
-      'step2.desc':     'We create an individual quote, precisely tailored to your requirements.',
-      'step3.title':    'Execution',
-      'step3.desc':     'Our experienced teams conduct the inventory professionally, quickly, and carefully.',
-      'step4.title':    'Results',
-      'step4.desc':     'You receive all results in a clear format – for reliable controlling.',
-      'jobs.label':     'Career',
-      'jobs.title':     'Current Job Openings',
-      'jobs.sub':       'We look forward to your application by email.',
-      'job1.title':     'Inventory Manager (m/f/d)',
-      'job1.desc':      'Nationwide deployment · Permanent position · Starting immediately',
-      'job2.title':     'Inventory Counter / Recorder (m/f/d)',
-      'job2.desc':      'Nationwide deployment · Part-time/Full-time · Starting immediately',
-      'jobs.cta':       'Apply now →',
-      'contact.label':  'Contact',
-      'contact.title':  'Get in touch',
-      'contact.sub':    'We look forward to your inquiry. Request a no-obligation quote now.',
-      'contact.address.label': 'Address',
-      'contact.phone.label': 'Phone',
-      'contact.fax.label': 'Fax',
-      'contact.mobile': 'Mobile:',
-      'form.title':     'Send a non-binding inquiry',
-      'form.name':      'Your name',
-      'form.company':   'Company',
-      'form.email':     'Email',
-      'form.phone':     'Phone',
-      'form.service':   'Desired service',
-      'form.service.default': 'Please select…',
-      'form.svc1':      'Balance Sheet Inventory',
-      'form.svc2':      'Interim Inventory',
-      'form.svc3':      'Handover Inventory',
-      'form.svc4':      'Insurance Stock Assessment',
-      'form.svc5':      'Closing Inventory',
-      'form.svc6':      'Inventory for Insolvency Administrator',
-      'form.svc7':      'Shelf Service',
-      'form.svc8':      'Mystery Shopping',
-      'form.svc9':      'Market Assessment',
-      'form.svc0':      'Other',
-      'form.message':   'Your message',
-      'form.submit':    'Send inquiry',
-      'footer.tagline': 'Your reliable partner for professional inventories of all kinds – fast, thorough, flexible, and reliable.',
-      'footer.leistungen': 'Services',
-      'footer.svc1':    'Balance Sheet Inventories',
-      'footer.svc2':    'Interim Inventories',
-      'footer.svc3':    'Handover Inventories',
-      'footer.svc4':    'Closing Inventories',
-      'footer.svc5':    'Mystery Shopping',
-      'footer.svc6':    'Market Assessments',
-      'footer.company': 'Company',
-      'footer.about':   'About Us',
-      'footer.references': 'References',
-      'footer.jobs':    'Jobs',
-      'footer.contact': 'Contact',
-      'footer.impressum': 'Imprint',
-      'footer.privacy': 'Privacy',
-    }
+    en:{}
   };
+  // build English from German keys
+  const EN = {
+    'nav.brand':'nventurdienstleister','nav.about':'About','nav.services':'Services','nav.references':'References','nav.jobs':'Jobs','nav.contact':'Contact',
+    'hero.eyebrow':'Your professional inventory partner',
+    'w.fast':'fast.','w.thorough':'thorough.','w.flexible':'flexible.','w.reliable':'reliable.',
+    'w.fast.s':'Fast','w.thorough.s':'Thorough','w.flexible.s':'Flexible','w.reliable.s':'Reliable',
+    'hero.desc':'We conduct inventories of all kinds, mystery shopping, and market assessments for retail and industry throughout Germany – so that inventory is no longer a burden for you.',
+    'hero.cta1':'Request a Quote','hero.cta2':'Our Services','hero.panel.title':'What sets us apart',
+    'p.fast':'No burden for your operations.','p.thorough':'Precise and clean execution.','p.flexible':'Tailored to your needs.','p.reliable':'Plannable and smooth.',
+    'p.fast.l':'Inventories should not be a burden. We work efficiently and on schedule so your operations are disrupted as little as possible.',
+    'p.thorough.l':'Inventories must be conducted precisely. Our trained teams deliver accurate results you can rely on.',
+    'p.flexible.l':'Inventories should be tailored to your needs. Whether full, partial, or special tasks – we adapt.',
+    'p.reliable.l':'Inventories must be plannable and run smoothly. With us, you know exactly when and how your inventory will take place.',
+    'stat1':'Inventories / year','stat2':'Nationwide','stat3':'Years of experience',
+    'stat1.l':'Inventories per year','stat2.l':'Service areas','stat3.l':'Active nationwide','stat4.l':'Reference clients',
+    'scroll':'Scroll',
+    'about.label':'About Us','about.title':'Inventories of all kinds – nationwide and professional',
+    'about.p1':'We conduct inventories of all kinds, mystery shopping, and market assessments for retail and industry throughout Germany. With our dedicated teams and modern technology, we are your reliable partner.',
+    'about.p2':'Our teams offer you reduced staffing needs, less organizational effort, faster inventory completion, and better controlling – leading to significant cost savings.',
+    'about.quote':'"My inventory teams and I have one goal: inventories must no longer be a burden for you."',
+    'adv1.t':'Reduced staffing needs','adv1.d':'Our experienced teams handle the entire inventory process.',
+    'adv2.t':'Less organizational effort','adv2.d':'We coordinate everything – from planning to completion.',
+    'adv3.t':'Faster inventory completion','adv3.d':'State-of-the-art technology and experienced teams ensure maximum efficiency.',
+    'adv4.t':'Better controlling','adv4.d':'Precise results for confident business decisions.',
+    'pillars.label':'Our Promises','pillars.title':'What sets us apart','pillars.sub':'Four principles that have made us a trusted inventory partner for years.',
+    'svc.label':'Services','svc.title':'Our Areas of Expertise','svc.sub':'From annual inventory to closing inventory – the full spectrum of professional inventory services.',
+    's1.t':'Balance Sheet Inventories','s1.d':'Annual inventories for correct and legally compliant accounting of your stock.',
+    's2.t':'Interim Inventories','s2.d':'Partial or test inventories to check your stock between annual statements.',
+    's3.t':'Handover Inventories','s3.d':'Professional stock taking during handover to retailers or change of operator.',
+    's4.t':'Insurance Stock Assessment','s4.d':'Determination of inventory value after fire or water damage for insurance purposes.',
+    's5.t':'Closing Inventories with Clearance','s5.d':'For business closure including packing goods for shipping – we handle everything.',
+    's6.t':'Inventory for Insolvency Administrators','s6.d':'Assessment of inventory and trade goods for insolvency administrators.',
+    's7.t':'Shelf Service','s7.d':'Professional stocking of goods according to your specifications.',
+    's8.t':'Mystery Shopping','s8.d':'Test purchases according to your criteria for quality assurance.',
+    's9.t':'Market Assessments','s9.d':'Systematic market walkthroughs according to your requirements.',
+    'ref.label':'References','ref.title':'Our clients trust us','ref.sub':'Well-known names from retail and industry – nationwide and across all sectors.',
+    'ref.textile':'Textile Retail','ref.food':'Food & Markets','ref.other':'Other Industries',
+    'proc.label':'How it works','proc.title':'Your path to a professional inventory',
+    'step1.t':'Request','step1.d':'Contact us by phone, fax, or email. We respond quickly.',
+    'step2.t':'Quote','step2.d':'We create an individual quote tailored to your requirements.',
+    'step3.t':'Execution','step3.d':'Our experienced teams conduct the inventory professionally and carefully.',
+    'step4.t':'Results','step4.d':'You receive all results in a clear format for reliable controlling.',
+    'jobs.label':'Career','jobs.title':'Current Job Openings','jobs.sub':'We look forward to your application by email.',
+    'job1.t':'Inventory Manager (m/f/d)','job1.d':'Nationwide · Permanent · Starting immediately',
+    'job2.t':'Inventory Counter / Recorder (m/f/d)','job2.d':'Nationwide · Part-time/Full-time · Starting immediately',
+    'jobs.cta':'Apply now →',
+    'contact.label':'Contact','contact.title':'Get in touch','contact.sub':'We look forward to your inquiry. Request a no-obligation quote now.',
+    'c.addr':'Address','c.phone':'Phone','c.fax':'Fax','c.mobile':'Mobile:',
+    'form.title':'Send a non-binding inquiry','f.name':'Your name','f.company':'Company','f.email':'Email','f.phone':'Phone',
+    'f.service':'Desired service','f.s0':'Please select…','f.msg':'Your message','f.send':'Send inquiry',
+    'footer.tag':'Your reliable partner for professional inventories – fast, thorough, flexible, and reliable.',
+    'footer.svc':'Services','footer.co':'Company','footer.impr':'Imprint','footer.priv':'Privacy',
+  };
+  T.en = EN;
 
-  let currentLang = 'de';
-
-  function t(key) { return (i18n[currentLang] && i18n[currentLang][key]) || (i18n.de[key]) || key; }
+  let lang = 'de';
+  const t = k => (T[lang]&&T[lang][k]) || T.de[k] || k;
 
   function applyLang() {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      el.textContent = t(el.getAttribute('data-i18n'));
-    });
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-      const key = el.getAttribute('data-i18n-html');
-      if (key === 'hero.title') {
-        el.innerHTML = currentLang === 'de'
-          ? 'schnell.<br>gründlich.<br><span>flexibel.</span><br>zuverlässig.'
-          : 'fast.<br>thorough.<br><span>flexible.</span><br>reliable.';
-      }
-    });
-    document.documentElement.lang = currentLang;
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === currentLang);
-    });
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
   }
-
-  function switchLang(lang) {
-    currentLang = lang;
-    applyLang();
-  }
-
+  function switchLang(l) { lang = l; applyLang(); }
   applyLang();
 
-  /* ── Scroll reveal ── */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  /* ── scroll reveal ── */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-  /* ── Form submit placeholder ── */
-  function handleFormSubmit() {
-    alert(currentLang === 'de'
-      ? 'Vielen Dank! Wir melden uns in Kürze bei Ihnen.'
-      : 'Thank you! We will get back to you shortly.');
+  /* ── animated number counter ── */
+  function animateCount(el, target, duration = 1800) {
+    const start = performance.now();
+    const isLarge = target >= 100;
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = isLarge ? current.toLocaleString('de-DE') : current;
+      if (progress < 1) requestAnimationFrame(step);
+      else { el.textContent = isLarge ? target.toLocaleString('de-DE') : target; el.classList.add('counted'); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target, 10);
+      if (!isNaN(target)) animateCount(el, target);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => countObs.observe(el));
+
+  function handleSubmit() {
+    alert(lang==='de' ? 'Vielen Dank! Wir melden uns in Kürze bei Ihnen.' : 'Thank you! We will get back to you shortly.');
   }
 </script>
 </body>
